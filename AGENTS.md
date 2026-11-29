@@ -13,6 +13,28 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 - **Deployment (next semester):** Docker on a Linux server, with CI/CD in GitHub Actions
 - **Plan:** the rebuild plan is `docs/rebuild/REBUILD_PLAN.md`. `docs/rebuild/SETUP_ADJUSTMENTS.md` lists where the setup differs from it, and it wins over the plan.
 
+## Current status
+**Read this first, then check `git log` and run `./mvnw verify` before you assume anything is finished.** Update this table in the same PR as the work it describes. Status words: **Done** (merged and tests pass), **Written** (code exists but has not yet been confirmed by a full `./mvnw verify` / browser run), **Not started**.
+
+| Area | Status | Notes |
+|---|---|---|
+| Project skeleton (Spring Boot, Flyway V1 with 4 tables, health endpoint, Vite React app, `/api` proxy) | Done | Verified in the setup: `./mvnw verify`, `npm run lint`, `npm run build` pass. |
+| Cucumber setup (runner, Testcontainers, smoke scenario) | Done | `docs/features/` is on the test classpath. |
+| Domain layer: `model/`, `repository/`, `service/Limits`, `exception/` | Written | Entities carry their own rules (`Project.addPhoto`, `Comment` length check). 11 unit tests and 5 database tests exist. |
+| Auth API: register, login, logout, me; `SecurityConfig` with CSRF for the SPA; `GlobalExceptionHandler` | Written | Not yet run against Spring Boot 4.2. First places to check if something fails: CSRF classes in `SecurityConfig`, MockMvc imports in the tests, Hibernate `validate` for `Instant` columns. |
+| React: `AuthProvider`, `AuthNav`, `FormField`, Register page, Login page | Written | Browser-tested against `frontend/dev-mock/mock-api.mjs`, **not yet against the real backend**. |
+| Cucumber steps for UC-01 (`World`, `CommonSteps`, `PressSteps`, `CreateAccountSteps`) | Written | `@wip` removed from `uc1_create_account.feature` once they pass. |
+
+| Use case | Backend | React page | Cucumber steps | Feature `@wip` removed |
+|---|---|---|---|---|
+| UC-01 Create account | Written | Written | Written | Not yet |
+| UC-02 Log in | Written | Written | Not started | No |
+| UC-03 Explore projects | Not started | Not started | Not started | No |
+| UC-04 Share project | Not started | Not started | Not started | No |
+| UC-05 Comment on project | Not started | Not started | Not started | No |
+
+Midterm priority: UC-01 and UC-04 must have passing Cucumber tests. UC-03 and UC-05 follow. UC-02 is used as a helper for logged-in steps.
+
 ## Where the MVC parts live
 Spring Boot owns the architecture. Put every new class in the package for its role, under `backend/src/main/java/com/knithappens/`:
 
@@ -28,6 +50,26 @@ Spring Boot owns the architecture. Put every new class in the package for its ro
 
 The schema itself lives in `backend/src/main/resources/db/migration/`.
 
+## API conventions (already decided)
+- **Error format of every endpoint:** `{ "error": "message" }`. Input problems add `"fields": { "email": "message" }`. Use two record types (`ErrorResponse`, `ValidationErrorResponse`) and let `GlobalExceptionHandler` build them.
+- **Status codes:** 400 invalid input, 401 not logged in or wrong credentials, 404 not found, 409 conflict (already registered). Nothing else unless discussed.
+- **Messages** come from the use case documents and are repeated word for word in the `.feature` files. Do not reword them.
+- **Business limits live only in `service/Limits.java`.** They are proposals until the team confirms them: password 8 to 72 characters, username 3 to 30 characters (letters, digits, `.`, `_`, `-`, unique, case-sensitive), email stored lowercase, title 100, description 2000, comment 500, photos 1 to 5 (JPG, PNG, WebP, 5 MB each, checked by their first bytes), feed 50 per page, session 7 days.
+- **Login state:** `GET /api/auth/me` returns **200** with `{ "user": null }` for a visitor (not 401), so the browser console stays clean.
+- **CSRF:** the backend sets an `XSRF-TOKEN` cookie, and every POST must send it back in the `X-XSRF-TOKEN` header. React and the Cucumber `World` both do this already.
+
+### Endpoints
+| Endpoint | Use case | Status |
+|---|---|---|
+| `POST /api/auth/register` `{ email, username, password }` → 201 `{ message, user }` | UC-01 | Written |
+| `POST /api/auth/login` `{ email, password }` → 200 `{ user }` | UC-02 | Written |
+| `POST /api/auth/logout` → 204 | UC-02 | Written |
+| `GET /api/auth/me` → 200 `{ user }` (`user` is `null` for a visitor) | UC-02 | Written |
+| `GET /api/projects?category=&page=` and `GET /api/projects/{id}` | UC-03 | Not started |
+| `POST /api/projects` (multipart: title, description, category, photos) | UC-04 | Not started |
+| `GET /api/uploads/{fileName}` | UC-03, UC-04 | Not started |
+| `POST /api/projects/{id}/comments` `{ body }` | UC-05 | Not started |
+
 ## Commands
 ```bash
 cp .env.example .env                      # first run only (the backend reads this file too)
@@ -41,6 +83,8 @@ cd frontend && npm run build
 ```
 
 Cucumber scenarios tagged `@wip` (steps not written yet) or `@needs-empty-db` are skipped by the runner. Remove `@wip` from a feature when its steps are done.
+
+To work on the React pages before the backend exists, run `node frontend/dev-mock/mock-api.mjs` instead of the backend. It fakes only the auth endpoints, keeps data in memory, and is not part of the app.
 
 ## Use cases (current milestone)
 | ID    | Use case                    |
@@ -57,11 +101,28 @@ Each `.feature` file in `docs/features/` is the executable version of one use ca
 
 Work on one use case at a time. Don't change code that belongs to another use case.
 
+## How to write a Cucumber test (pattern to follow)
+Tests live in `backend/src/test/java/com/knithappens/steps/`. They call the real controllers with MockMvc against a real PostgreSQL (Testcontainers).
+- **`World`** is a scenario-scoped bean. It holds what the user "typed" (`form`), the last answer (`status`, `body`) and the cookies. It behaves like a browser: it reads the `XSRF-TOKEN` cookie first and sends it back as the header. Use `world.postJson(...)` and `world.get(...)`.
+- **Unique data:** use `world.email(...)` and `world.username(...)`. They add a random ending per scenario, so scenarios never collide and no cleanup is needed.
+- **Shared steps** (for example "I am not logged in", "I enter the email ...") go into `CommonSteps`. Steps for one use case go into their own class (for example `CreateAccountSteps`).
+- **Buttons:** `PressSteps` has one `switch` on the button name. Add a `case` when you implement a use case. Do not define "I press {string}" a second time.
+- **Check the database as well as the answer.** Inject the repository and assert that data was or was not saved ("no new account should be created").
+- **Use the exact step text of the `.feature` file.** If a step must change, change the feature and the use case document together.
+- Write the failing test first, commit it, then write the code (this is our TDD evidence for the midterm).
+
+## How the frontend is organized
+- `src/api/` has the calls to the backend. Calls to the backend go through one helper that sends cookies and the CSRF header. **Known follow-up:** `src/api/authApi.js` has its own small helper next to `client.js`. Merge them into `client.js` after approval (it is shared code).
+- `src/auth/`: `AuthProvider` asks `/api/auth/me` once, `useAuth()` gives `{ user, loading, login, logout }`.
+- `src/components/`: `Layout`, `AuthNav` (login state in the header), `FormField` (label, input, error).
+- `src/pages/`: one file per page. Pages show what the server answers (`error`, `fields`). They do not decide what is valid.
+- Render user text as normal text. Never use `dangerouslySetInnerHTML`.
+
 ## Shared code: ask before changing
-The Flyway migrations, `SecurityConfig` and the auth code, the entities in `model/`, `GlobalExceptionHandler` (once it exists), `frontend/src/api/client.js`, `frontend/src/components/Layout.jsx` and `frontend/src/styles/` are used by every use case. Before changing any of them, explain the change and wait for approval.
+The Flyway migrations, `SecurityConfig` and the auth code, the entities in `model/`, `GlobalExceptionHandler`, `frontend/src/api/client.js`, `frontend/src/components/Layout.jsx` and `frontend/src/styles/` are used by every use case. Before changing any of them, explain the change and wait for approval.
 
 ## Design
-Follow the team mockups. Define the values below as CSS custom properties in `frontend/src/styles/theme.css` instead of hard-coding them.
+Follow the team mockups. Define the values below as CSS custom properties in `frontend/src/styles/theme.css` instead of hard-coding them. `frontend/src/styles/auth.css` still has temporary `--kh-*` fallback colours. Map them to the theme variables.
 
 - **Colours:**
   - Pink `#EFC3CE`: buttons, highlights, link underlines
@@ -82,6 +143,7 @@ Follow the team mockups. Define the values below as CSS custom properties in `fr
 - Keep changes small and focused, one task per branch.
 - Put the YouTrack ticket ID at the start of commit messages and PR titles.
 - Explain the plan before large changes. The team is learning, so prefer clear code over clever code.
+- Keep the **Current status** section up to date, and say in the PR what you did not run or verify.
 
 ## Scope
 Knitting only. No real payments and no content moderation. The store map is a stretch goal, so don't build it unless asked.
