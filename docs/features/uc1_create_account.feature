@@ -32,3 +32,11 @@ Feature: Create account
     And I press "Create account"
     Then I should see a validation error
     And no new account should be created
+
+  Scenario: The password is too weak
+    When I enter the email "knitter@example.com"
+    And I enter the username "woolwizard"
+    And I enter the password "short"
+    And I press "Create account"
+    Then I should see the password rules
+    And no new account should be created
