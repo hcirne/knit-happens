@@ -1,0 +1,72 @@
+@startuml use-case-diagram
+' Overall Use Case Diagram (UCD) of Knit Happens.
+' Replaces the PNG made with the team's Python library (docs/W3_UseCaseDiagram.png),
+' adds the <<extend>> dependencies, and keeps the scope colours.
+' Layout: Registered User on the left, Visitor and Platform User on the right,
+' so no association lines cross. Keep this when adding use cases.
+' Render: plantuml -tpng use-case-diagram.puml  (or paste into planttext.com)
+left to right direction
+' Straight line segments only. 'ortho' was tried: it makes lines overlap and cross the system box.
+skinparam linetype polyline
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor white
+  BorderColor #333333
+}
+' Scope colours: green = Semester 1 (December delivery), yellow = Semester 2, white = unassigned
+!$s1 = "#DFF0D8"
+!$s2 = "#FFF2B3"
+rectangle "KNIT HAPPENS" {
+  note "Out of scope: buying/selling patterns\nthrough the platform; payment processing." as N1
+  package "Accounts & Authentication" {
+    usecase "Create account" as UC1 $s1
+    usecase "Log in" as UC2 $s1
+  }
+  package "Social Area" {
+    usecase "Comment on project" as UC5 $s1
+    usecase "Share project" as UC4 $s1
+    usecase "Manage own projects" as M
+    usecase "Bookmark project" as B
+    usecase "Follow users" as F
+    usecase "Document materials\nand stores" as D
+    usecase "Explore projects\n--\n<i>extension points</i>\nProject details shown" as UC3 $s1
+  }
+  package "Marketplace" {
+    usecase "Browse pattern listings\n--\n<i>extension points</i>\nListing details shown" as BP $s2
+    usecase "Comment on pattern listing" as CP $s2
+    usecase "Publish pattern listing" as PP $s2
+  }
+}
+actor "Visitor" as V
+actor "Registered User" as RU
+actor "Platform User" as PU
+' Generalization: Visitor and Registered User are both Platform Users
+V -|> PU
+RU -|> PU
+
+' Associations (solid lines, no arrowheads)
+UC1 -- V
+UC3 -- PU
+BP -- PU
+RU -- UC2
+RU -- UC5
+RU -- UC4
+RU -- M
+RU -- B
+RU -- F
+RU -- D
+RU -- CP
+RU -- PP
+
+' Dependencies: the extending use case points to the base use case
+UC5 .> UC3 : <<extend>>
+CP .> BP : <<extend>>
+
+legend right
+  |= Colour |= Scope |
+  |<$s1>      | Semester 1 (December delivery) |
+  |<$s2>      | Semester 2 |
+  |<#white>   | Unassigned |
+endlegend
+@enduml

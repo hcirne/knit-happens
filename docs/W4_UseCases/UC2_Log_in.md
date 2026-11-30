@@ -10,7 +10,7 @@ Log in
 ### 1.1 Brief Description
 A Registered User enters their email and password. The system checks the credentials and starts a session, so the user can use functions that require an account, such as sharing a project or commenting.
 
-Behavior as executable scenarios: [UC2 feature file](features/uc2_log_in.feature)
+Behavior as executable scenarios: [UC2 feature file](../features/uc2_log_in.feature)
 
 ## 2. Flow of Events
 
@@ -21,9 +21,9 @@ Behavior as executable scenarios: [UC2 feature file](features/uc2_log_in.feature
 ![UC2 activity diagram](diagrams/uc2-log-in.png)
 
 ### 2.3 Basic Flow
-1. The Registered user opens the login page.
+1. The Registered User opens the login page.
 2. The system shows the login form (email, password).
-3. The Registered user enters the credentials and selects "Log in".
+3. The Registered User enters the credentials and selects "Log in".
 4. The system checks that all fields are filled.
 5. The system checks the credentials.
 6. The system starts a session.
@@ -33,11 +33,11 @@ Behavior as executable scenarios: [UC2 feature file](features/uc2_log_in.feature
 ### 2.4 Alternative Flows
 
 **A1: A field is empty** (at step 4)
-1. The system marks the missing fields.
+1. The system marks each missing field: "Enter your email." or "Enter your password."
 2. The flow continues at step 3.
 
 **A2: Credentials are wrong** (at step 5)
-1. The system shows a login error. The message does not say whether the email or the password was wrong.
+1. The system shows the login error "Email or password is incorrect." The message does not say whether the email or the password was wrong.
 2. The flow continues at step 3.
 
 **A3: User is already logged in** (at step 1)
@@ -47,9 +47,9 @@ Behavior as executable scenarios: [UC2 feature file](features/uc2_log_in.feature
 ## 3. Special Requirements
 - The error message must not reveal whether an email is registered.
 - Passwords are compared in hashed form, never in plain text.
-- Session lifetime: *tbd*.
-- Handling of repeated failed attempts: *tbd*.
-- Password reset is not part of this use case (*tbd* whether it is planned).
+- Session lifetime: the session ends after 7 days without activity (*proposal until the team confirms it*).
+- Repeated failed attempts: no lockout in this version. This is a known limitation.
+- Password reset is not part of this use case and is not planned for the December delivery.
 
 ## 4. Preconditions
 - The user has an account (UC1).
