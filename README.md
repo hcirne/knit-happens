@@ -74,6 +74,6 @@ If port 5432 is already used on your machine, change `POSTGRES_PORT` in `.env` a
 - [`docs/W4_UseCases/`](docs/W4_UseCases/): the use cases (source of truth)
 - [`docs/W4_UseCases/SoftwareRequirementsSpecification.md`](docs/W4_UseCases/SoftwareRequirementsSpecification.md): requirements
 - [`docs/features/`](docs/features/): Gherkin feature files
-- [`docs/W3_UseCaseDiagram.png`](docs/W3_UseCaseDiagram.png): use case diagram
+- [`docs/W4_UseCases/diagrams/use-case-diagram.png`](docs/W4_UseCases/diagrams/use-case-diagram.png): overall use case diagram
 - [`docs/architecture/Architecture.md`](docs/architecture/Architecture.md): software architecture document (describes the old Next.js version until it is regenerated)
 - [`docs/mockups/`](docs/mockups/): UI mockups

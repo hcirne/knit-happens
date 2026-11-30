@@ -1,0 +1,73 @@
+@startuml eer-diagram
+' EER diagram of the database (Architecture.md, section 9).
+' Written by hand from backend/src/main/resources/db/migration/V1__initial_schema.sql.
+' Crow's foot notation: ||  exactly one, o{  zero or many.
+'
+' Render from the repository root:
+'   plantuml -tpng docs/architecture/eer-diagram.puml
+
+!theme plain
+skinparam backgroundColor #FCF3F5
+skinparam shadowing false
+skinparam ArrowColor #3F2C29
+skinparam ClassBorderColor #5E4A45
+skinparam ClassBackgroundColor #FFFFFF
+skinparam NoteBackgroundColor #FFFFFF
+skinparam NoteBorderColor #D9C6C3
+skinparam TitleFontSize 22
+hide circle
+hide methods
+hide stereotype
+
+title KNIT HAPPENS: EER diagram (PostgreSQL schema, Flyway V1)\n<size:13>PK = primary key, FK = foreign key, UQ = unique. All columns are NOT NULL.</size>
+
+entity users #EFC3CE {
+  **PK** id : BIGSERIAL
+  --
+  **UQ** username : VARCHAR(30)
+  **UQ** email : VARCHAR(254)
+  password_hash : VARCHAR(100)
+  created_at : TIMESTAMPTZ
+}
+
+entity projects #F2CFB6 {
+  **PK** id : BIGSERIAL
+  --
+  title : VARCHAR(100)
+  description : VARCHAR(2000)
+  category : VARCHAR(20) CHECK
+  created_at : TIMESTAMPTZ
+  **FK** author_id : BIGINT
+}
+
+entity photos #C6DBCA {
+  **PK** id : BIGSERIAL
+  --
+  file_name : VARCHAR(100)
+  position : INT
+  **FK** project_id : BIGINT
+}
+
+entity comments #C6DBCA {
+  **PK** id : BIGSERIAL
+  --
+  body : VARCHAR(500)
+  created_at : TIMESTAMPTZ
+  **FK** project_id : BIGINT
+  **FK** author_id : BIGINT
+}
+
+users ||--o{ projects : "shares\n(RESTRICT)"
+users ||--o{ comments : "writes\n(RESTRICT)"
+projects ||--o{ photos : "has\n(CASCADE)"
+projects ||--o{ comments : "receives\n(CASCADE)"
+
+note as Notes
+  **CHECK on category:** SWEATERS, HATS, SOCKS, SHAWLS, BLANKETS
+  **Indexes:** projects(created_at DESC), photos(project_id),
+  comments(project_id, created_at)
+  **RESTRICT:** a user with projects or comments cannot be deleted
+  **CASCADE:** deleting a project deletes its photos and comments
+end note
+
+@enduml

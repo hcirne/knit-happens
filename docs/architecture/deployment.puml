@@ -1,9 +1,16 @@
 @startuml deployment
-title Knit Happens - Deployment (local demo)
+' UML deployment diagram of the local demo (SoftwareArchitectureDocument.md, section 7).
+'
+' Render from the repository root:
+'   plantuml -tpng docs/architecture/deployment.puml
+
+!theme plain
+skinparam backgroundColor #FCF3F5
 skinparam shadowing false
-skinparam defaultFontName SansSerif
+skinparam ArrowColor #3F2C29
+skinparam TitleFontSize 22
 skinparam node {
-  BackgroundColor #FCF3F5
+  BackgroundColor #FFFFFF
   BorderColor #3F2C29
 }
 skinparam artifact {
@@ -14,28 +21,50 @@ skinparam database {
   BackgroundColor #F2CFB6
   BorderColor #3F2C29
 }
-
-node "Client PC" <<device>> as client {
-  node "Web browser" <<executionEnvironment>> as browser
+skinparam folder {
+  BackgroundColor #F2CFB6
+  BorderColor #3F2C29
 }
+skinparam NoteBackgroundColor #FFFFFF
+skinparam NoteBorderColor #D9C6C3
 
-node "Developer machine (macOS/Linux)" <<device>> as dev {
+title KNIT HAPPENS: deployment diagram (local demo)
+
+node "Developer computer (macOS / Linux / Windows)" <<device>> as pc {
+
+  node "Web browser" <<executionEnvironment>> as browser {
+    artifact "React app\n(View)" as spa
+  }
+
   node "Node.js" <<executionEnvironment>> as nodejs {
-    artifact "Next.js app\n(npm run dev)\nport 3000" as app
+    artifact "Vite dev server\n(npm run dev)\nport 5173" as vite
   }
+
+  node "Java 21 JVM" <<executionEnvironment>> as jvm {
+    artifact "knit-happens backend\nSpring Boot (Model + Controller)\n(./mvnw spring-boot:run)\nport 8080" as backend
+  }
+
+  folder "backend/uploads/\n(project photos)" as uploads
+
   node "Docker Engine" <<executionEnvironment>> as docker {
-    node "knit-happens-db\n(postgres:17-alpine)\nport 127.0.0.1:5432" <<container>> as pg {
+    node "knit-happens-db\n(postgres:17-alpine)" <<container>> as pg {
       database "knit_happens" as db
-      artifact "volume: db-data" as vol
     }
+    folder "volume: db-data" as vol
   }
 }
 
-browser --> app : HTTP :3000
-app --> pg : TCP 127.0.0.1:5432 (Prisma)
+browser --> vite : HTTP :5173\n(pages and /api)
+vite --> backend : HTTP :8080\n(/api proxy, JSON)
+backend --> pg : JDBC\n127.0.0.1:5432
+backend --> uploads : file system
+pg --> vol : stores data
 
-note bottom of client
-  In the local demo the browser and the
-  developer machine are the same computer.
+note right of vite
+  The browser only talks to port 5173.
+  Vite forwards /api to the backend,
+  so the session and CSRF cookies
+  work without CORS.
 end note
+
 @enduml

@@ -1,0 +1,84 @@
+@startuml class-diagram-domain
+' Class diagram of the domain model (Architecture.md, section 5.3).
+' Written by hand from backend/src/main/java/com/knithappens/model.
+' Shows fields, constructors and the methods that hold a rule. Getters are left out.
+'
+' Render from the repository root:
+'   plantuml -tpng docs/architecture/class-diagram-domain.puml
+
+!theme plain
+skinparam backgroundColor #FCF3F5
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #3F2C29
+skinparam ClassBorderColor #5E4A45
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #C6DBCA
+skinparam NoteBackgroundColor #FFFFFF
+skinparam NoteBorderColor #D9C6C3
+skinparam TitleFontSize 22
+hide circle
+hide empty methods
+
+title KNIT HAPPENS: class diagram of the domain model\n<size:13>Package com.knithappens.model. Entities keep their own rules (for example Project.addPhoto allows at most 5 photos).</size>
+
+class User {
+  - id: Long
+  - username: String
+  - email: String
+  - passwordHash: String
+  - createdAt: Instant
+  + User(username, email, passwordHash)
+}
+
+class Project {
+  - id: Long
+  - title: String
+  - description: String
+  - category: Category
+  - createdAt: Instant
+  + Project(author, title, description, category)
+  + addPhoto(fileName): Photo
+}
+
+class Photo {
+  - id: Long
+  - fileName: String
+  - position: int
+  ~ Photo(project, fileName, position)
+}
+
+class Comment {
+  - id: Long
+  - body: String
+  - createdAt: Instant
+  + Comment(project, author, body)
+}
+
+enum Category <<enumeration>> {
+  SWEATERS
+  HATS
+  SOCKS
+  SHAWLS
+  BLANKETS
+}
+
+User "1" -- "*" Project : shares (author) >
+User "1" -- "*" Comment : writes (author) >
+Project "1" *-- "0..5" Photo : has >
+Project "*" --> "1" Category : category
+Project "1" -- "*" Comment : receives >
+
+note as Rules
+  **Rules inside the classes**
+  User: username, email and password hash required;
+        email stored in lower case, password only as a hash
+  Project: title 1 to 100 characters, description 1 to 2000,
+        category and author required; at most 5 photos
+  Photo: constructor is package-private, so only
+        Project.addPhoto can create a photo
+  Comment: not empty, at most 500 characters
+  Breaking a rule throws ValidationException or InvalidPhotoException
+end note
+
+@enduml

@@ -1,0 +1,248 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AuthController {
+  - securityContextRepository: SecurityContextRepository
+  - userService: UserService
+  - authenticationManager: AuthenticationManager
+  + me(KnitUserDetails): MeResponse
+  + register(RegisterRequest): ResponseEntity<RegisterResponse>
+  + login(LoginRequest, HttpServletRequest, HttpServletResponse): ResponseEntity<?>
+}
+enum Category << enumeration >> {
+  - label: String
+  + SOCKS:
+  + SHAWLS:
+  + BLANKETS:
+  + SWEATERS:
+  + HATS:
+  + getLabel(): String
+  + valueOf(String): Category
+  + values(): Category[]
+}
+class Comment {
+  - createdAt: Instant
+  - author: User
+  - project: Project
+  - id: Long
+  - body: String
+  + INVALID_MESSAGE: String
+  + getCreatedAt(): Instant
+  + getProject(): Project
+  + getBody(): String
+  + getId(): Long
+  + getAuthor(): User
+}
+interface CommentRepository << interface >> {
+  + findByProjectIdOrderByCreatedAtAsc(Long): List<Comment>
+}
+class CsrfCookieFilter {
+  # doFilterInternal(HttpServletRequest, HttpServletResponse, FilterChain): void
+}
+class EmailAlreadyUsedException
+entity ErrorResponse << record >> {
+  - error: String
+  + error(): String
+}
+class GlobalExceptionHandler {
+  - CHECK_INPUT: String
+  + invalidBody(MethodArgumentNotValidException): ResponseEntity<ValidationErrorResponse>
+  + notFound(ProjectNotFoundException): ResponseEntity<ErrorResponse>
+  + invalidPhoto(InvalidPhotoException): ResponseEntity<ErrorResponse>
+  + databaseConflict(DataIntegrityViolationException): ResponseEntity<ErrorResponse>
+  + invalidDomain(ValidationException): ResponseEntity<ValidationErrorResponse>
+  + unreadable(HttpMessageNotReadableException): ResponseEntity<ErrorResponse>
+  + conflict(RuntimeException): ResponseEntity<ErrorResponse>
+}
+class HealthController {
+  + health(): HealthResponse
+}
+class InvalidPhotoException
+class KnitHappensApplication {
+  + main(String[]): void
+}
+class KnitUserDetails {
+  - serialVersionUID: long
+  - email: String
+  - displayName: String
+  - id: Long
+  - passwordHash: String
+  + getAuthorities(): Collection<GrantedAuthority>
+  + getPassword(): String?
+  + getId(): Long
+  + getUsername(): String
+  + getDisplayName(): String
+}
+class KnitUserDetailsService {
+  - users: UserRepository
+  + loadUserByUsername(String): UserDetails
+}
+class Limits {
+  + MAX_PHOTOS: int
+  + FEED_PAGE_SIZE: int
+  + SESSION_DAYS: int
+  + USERNAME_PATTERN: String
+  + USERNAME_MAX: int
+  + DESCRIPTION_MAX: int
+  + COMMENT_MAX: int
+  + EMAIL_PATTERN: String
+  + TITLE_MAX: int
+  + PASSWORD_MIN: int
+  + PASSWORD_MAX: int
+  + MAX_PHOTO_BYTES: long
+  + USERNAME_MIN: int
+  + EMAIL_MAX: int
+}
+entity LoginRequest << record >> {
+  - email: String
+  - password: String
+  + email(): String
+  + password(): String
+}
+entity MeResponse << record >> {
+  - user: UserResponse
+  + user(): UserResponse
+}
+class Photo {
+  - id: Long
+  - project: Project
+  - position: int
+  - fileName: String
+  + getFileName(): String
+  + getId(): Long
+  + getPosition(): int
+}
+class Project {
+  - title: String
+  - category: Category
+  - photos: List<Photo>
+  - createdAt: Instant
+  - author: User
+  - description: String
+  - id: Long
+  + getId(): Long
+  + getAuthor(): User
+  + getCategory(): Category
+  + getCreatedAt(): Instant
+  + getPhotos(): List<Photo>
+  + getDescription(): String
+  + addPhoto(String): Photo
+  + getTitle(): String
+}
+class ProjectNotFoundException
+interface ProjectRepository << interface >> {
+  + findByCategoryOrderByCreatedAtDesc(Category, Pageable): Page<Project>
+  + findAllByOrderByCreatedAtDesc(Pageable): Page<Project>
+}
+entity RegisterRequest << record >> {
+  - email: String
+  - username: String
+  - password: String
+  + email(): String
+  + username(): String
+  + password(): String
+}
+entity RegisterResponse << record >> {
+  - message: String
+  - user: UserResponse
+  + user(): UserResponse
+  + message(): String
+}
+class SecurityConfig {
+  + authenticationManager(AuthenticationConfiguration): AuthenticationManager
+  + passwordEncoder(): PasswordEncoder
+  + securityContextRepository(): SecurityContextRepository
+  + filterChain(HttpSecurity): SecurityFilterChain
+}
+class User {
+  - username: String
+  - email: String
+  - id: Long
+  - passwordHash: String
+  - createdAt: Instant
+  + getPasswordHash(): String
+  + getId(): Long
+  + getUsername(): String
+  + getCreatedAt(): Instant
+  + getEmail(): String
+}
+interface UserRepository << interface >> {
+  + findByEmail(String): Optional<User>
+  + existsByUsername(String): boolean
+  + existsByEmail(String): boolean
+}
+entity UserResponse << record >> {
+  - username: String
+  - id: Long
+  + id(): Long
+  + username(): String
+  + from(KnitUserDetails): UserResponse
+}
+class UserService {
+  - users: UserRepository
+  - passwordEncoder: PasswordEncoder
+  + register(String, String, String): User
+}
+class UsernameAlreadyUsedException
+entity ValidationErrorResponse << record >> {
+  - fields: Map<String, String>
+  - error: String
+  + fields(): Map<String, String>
+  + error(): String
+}
+class ValidationException {
+  - fields: Map<String, String>
+  + getFields(): Map<String, String>
+}
+
+AuthController                -[#595959,dashed]->  ErrorResponse                : "«create»"
+AuthController                -[#595959,dashed]->  KnitUserDetails
+AuthController                -[#595959,dashed]->  LoginRequest
+AuthController                -[#595959,dashed]->  MeResponse                   : "«create»"
+AuthController                -[#595959,dashed]->  RegisterRequest
+AuthController                -[#595959,dashed]->  RegisterResponse             : "«create»"
+AuthController                -[#595959,dashed]->  User
+AuthController                -[#595959,dashed]->  UserResponse                 : "«create»"
+AuthController               "1" *-[#595959,plain]-> "userService\n1" UserService
+Comment                       -[#595959,dashed]->  Limits
+Comment                      "1" *-[#595959,plain]-> "project\n1" Project
+Comment                      "1" *-[#595959,plain]-> "author\n1" User
+Comment                       -[#595959,dashed]->  ValidationException          : "«create»"
+CommentRepository             -[#595959,dashed]->  Comment
+GlobalExceptionHandler        -[#595959,dashed]->  EmailAlreadyUsedException
+GlobalExceptionHandler        -[#595959,dashed]->  ErrorResponse                : "«create»"
+GlobalExceptionHandler        -[#595959,dashed]->  InvalidPhotoException
+GlobalExceptionHandler        -[#595959,dashed]->  ProjectNotFoundException
+GlobalExceptionHandler        -[#595959,dashed]->  UsernameAlreadyUsedException
+GlobalExceptionHandler        -[#595959,dashed]->  ValidationErrorResponse      : "«create»"
+GlobalExceptionHandler        -[#595959,dashed]->  ValidationException
+KnitHappensApplication        -[#595959,dashed]->  KnitHappensApplication
+KnitUserDetails               -[#595959,dashed]->  User
+KnitUserDetailsService        -[#595959,dashed]->  KnitUserDetails
+KnitUserDetailsService       "1" *-[#595959,plain]-> "users\n1" UserRepository
+MeResponse                   "1" *-[#595959,plain]-> "user\n1" UserResponse
+Photo                        "1" *-[#595959,plain]-> "project\n1" Project
+Project                      "1" *-[#595959,plain]-> "category\n1" Category
+Project                       -[#595959,dashed]->  InvalidPhotoException        : "«create»"
+Project                       -[#595959,dashed]->  Limits
+Project                       -[#595959,dashed]->  Photo                        : "«create»"
+Project                      "1" *-[#595959,plain]-> "author\n1" User
+Project                       -[#595959,dashed]->  ValidationException          : "«create»"
+ProjectNotFoundException      -[#595959,dashed]->  ProjectNotFoundException
+ProjectRepository             -[#595959,dashed]->  Category
+ProjectRepository             -[#595959,dashed]->  Project
+RegisterRequest               -[#595959,dashed]->  Limits
+RegisterResponse              -[#595959,dashed]->  UserResponse
+SecurityConfig                -[#595959,dashed]->  CsrfCookieFilter             : "«create»"
+User                          -[#595959,dashed]->  ValidationException          : "«create»"
+UserRepository                -[#595959,dashed]->  User
+UserResponse                  -[#595959,dashed]->  KnitUserDetails
+UserResponse                  -[#595959,dashed]->  UserResponse                 : "«create»"
+UserService                   -[#595959,dashed]->  EmailAlreadyUsedException    : "«create»"
+UserService                   -[#595959,dashed]->  User                         : "«create»"
+UserService                  "1" *-[#595959,plain]-> "users\n1" UserRepository
+UserService                   -[#595959,dashed]->  UsernameAlreadyUsedException : "«create»"
+@enduml

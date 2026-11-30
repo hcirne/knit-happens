@@ -1,0 +1,121 @@
+@startuml class-diagram-layers
+' Class diagram by layer (Architecture.md, section 5.2).
+' Written by hand from backend/src/main/java/com/knithappens.
+' One colour per MVC layer. Dashed arrow = uses.
+'
+' Render from the repository root:
+'   plantuml -tpng docs/architecture/class-diagram-layers.puml
+
+!theme plain
+skinparam backgroundColor #FCF3F5
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #3F2C29
+skinparam ClassBorderColor #5E4A45
+skinparam PackageBorderColor #5E4A45
+skinparam RectangleBorderColor #5E4A45
+skinparam TitleFontSize 22
+set separator none
+hide circle
+hide empty members
+allowmixing
+
+title KNIT HAPPENS: class diagram by layer (backend)\n<size:13>Spring Boot owns the Model and the Controller, React is the View. Dashed arrow = uses. The entities are shown in detail on the domain model diagram.</size>
+
+' ---------- VIEW ----------
+rectangle "**View (V): React app**\npages and components in frontend/src" as View #FFFFFF
+
+' ---------- CONTROLLER ----------
+package "Controller (C)" as C #EFC3CE {
+  package "controller/" as controllerPkg #F7E1E6 {
+    class AuthController <<RestController>> #FFFFFF {
+      + register(RegisterRequest)
+      + login(LoginRequest, ...)
+      + me(KnitUserDetails)
+    }
+  }
+  package "dto/  (Java records: the JSON sent and received)" as dtoPkg #F7E1E6 {
+    class "DTO records" as Dtos <<record>> #FFFFFF {
+      RegisterRequest, LoginRequest
+      RegisterResponse, MeResponse, UserResponse
+      ErrorResponse, ValidationErrorResponse
+    }
+  }
+}
+
+' ---------- MODEL ----------
+package "Model (M)" as M #F2CFB6 {
+  package "service/  (business rules)" as servicePkg #F9E6D9 {
+    class UserService <<Service>> #FFFFFF {
+      + register(email, username, rawPassword): User
+    }
+    class Limits <<final>> #FFFFFF {
+      all business limits in one place:
+      password 8 to 72, 5 photos, 500 characters ...
+    }
+  }
+  package "repository/  (data access, Spring Data JPA)" as repositoryPkg #F9E6D9 {
+    interface UserRepository #FFFFFF {
+      + findByEmail(String)
+      + existsByEmail(String)
+      + existsByUsername(String)
+    }
+    interface ProjectRepository #FFFFFF {
+      + findAllByOrderByCreatedAtDesc(Pageable)
+      + findByCategoryOrderByCreatedAtDesc(Category, Pageable)
+    }
+    interface CommentRepository #FFFFFF {
+      + findByProjectIdOrderByCreatedAtAsc(Long)
+    }
+  }
+  package "model/  (JPA entities)" as modelPkg #F9E6D9 {
+    class User #FFFFFF
+    class Project #FFFFFF
+    class Photo #FFFFFF
+    class Comment #FFFFFF
+    enum Category #FFFFFF
+  }
+}
+
+' ---------- CROSS-CUTTING ----------
+package "Cross-cutting: security/ and exception/" as X #C6DBCA {
+  class SecurityConfig <<Configuration>> #FFFFFF {
+    BCrypt, session cookie, CSRF
+  }
+  class KnitUserDetailsService <<UserDetailsService>> #FFFFFF {
+    + loadUserByUsername(email)
+  }
+  class GlobalExceptionHandler <<RestControllerAdvice>> #FFFFFF {
+    { error } for every error,
+    plus fields for validation errors
+  }
+  class "Domain exceptions" as DomainExceptions <<RuntimeException>> #FFFFFF {
+      ValidationException, InvalidPhotoException (400)
+      EmailAlreadyUsedException, UsernameAlreadyUsedException (409)
+      ProjectNotFoundException (404)
+  }
+}
+
+' ---------- arrows ----------
+View <-down-> AuthController : HTTP + JSON
+AuthController ..> Dtos
+AuthController ..> UserService
+UserService ..> Limits
+UserService ..> UserRepository
+UserRepository ..> User
+ProjectRepository ..> Project
+CommentRepository ..> Comment
+SecurityConfig ..> KnitUserDetailsService
+KnitUserDetailsService ..> UserRepository
+GlobalExceptionHandler ..> DomainExceptions
+
+legend right
+  |= Colour |= Layer |
+  |<#FFFFFF>| View (V) |
+  |<#EFC3CE>| Controller (C) |
+  |<#F2CFB6>| Model (M) |
+  |<#C6DBCA>| Cross-cutting |
+endlegend
+
+@enduml
