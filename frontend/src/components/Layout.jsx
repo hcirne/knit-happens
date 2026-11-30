@@ -1,4 +1,6 @@
 import { Link, Outlet } from 'react-router'
+import { Link, Outlet } from 'react-router'
+import AuthNav from './AuthNav'
 
 // Shared page frame: header with navigation, the current page (<Outlet />) and a footer.
 // The links are placeholders; later phases add login state and the real pages.
