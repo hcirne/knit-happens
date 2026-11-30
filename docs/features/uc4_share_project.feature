@@ -11,6 +11,7 @@ Feature: Share project
 	Scenario: Share a project successfully
 		When I enter the title "Cozy Winter Scarf"
 		And I enter the description "My first cable pattern"
+		And I choose the category "Sweaters"
 		And I upload a valid photo
 		And I press "Publish"
 		Then the system should save the project
@@ -19,6 +20,7 @@ Feature: Share project
 	Scenario: Required fields are missing
 		When I enter the title "Cozy Winter Scarf"
 		And I leave the description empty
+		And I choose the category "Sweaters"
 		And I upload a valid photo
 		And I press "Publish"
 		Then the system should mark the missing fields
@@ -27,7 +29,14 @@ Feature: Share project
 	Scenario: Photo upload is invalid
 		When I enter the title "Cozy Winter Scarf"
 		And I enter the description "My first cable pattern"
+		And I choose the category "Sweaters"
 		And I upload a file that is not a valid photo
 		And I press "Publish"
 		Then I should see an upload error
 		And the project should not be saved
+
+	Scenario: The user cancels
+		When I enter the title "Cozy Winter Scarf"
+		And I enter the description "My first cable pattern"
+		And I press "Cancel"
+		Then the project should not be saved
