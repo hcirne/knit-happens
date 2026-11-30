@@ -1,0 +1,367 @@
+/* Styles for the project pages (UC-03 feed and project page, UC-04 share form).
+   Only values from theme.css are used, so there is one source for colours and spacing. */
+
+/* ---- Buttons used on these pages (pill shaped, like the mockups) ---- */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  border-radius: var(--radius-button);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--color-pink);
+}
+.btn-secondary {
+  background: var(--color-card);
+  border-color: var(--color-line);
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+  filter: brightness(0.96);
+}
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.pill:focus-visible,
+.gallery-thumb:focus-visible,
+.dropzone:focus-within {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ---- Page heading and messages ---- */
+.explore-header {
+  margin-bottom: var(--space-4);
+}
+.explore-header h1 {
+  font-size: 40px;
+  margin-bottom: var(--space-1);
+}
+.explore-intro {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+.notice {
+  background: var(--color-sage);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+.notice-error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+.login-hint {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+.empty-state {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+/* ---- Category filter ---- */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.pill {
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+.pill[aria-pressed='true'] {
+  background: var(--color-sage);
+  border-color: var(--color-sage);
+}
+
+/* ---- Feed ---- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+.project-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.project-card-link {
+  display: block;
+  text-decoration: none;
+}
+.project-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--color-sage);
+}
+.project-card-image-empty {
+  background: var(--color-peach);
+}
+.project-card-body {
+  padding: var(--space-3);
+}
+.project-card-title {
+  font-size: 18px;
+  margin: 0 0 var(--space-2);
+}
+.project-card-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+.load-more {
+  text-align: center;
+  margin-top: var(--space-4);
+}
+
+/* ---- Avatar with initials ---- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.avatar-0 {
+  background: var(--color-pink);
+}
+.avatar-1 {
+  background: var(--color-sage);
+}
+.avatar-2 {
+  background: var(--color-peach);
+}
+
+/* ---- Project page ---- */
+.project-page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.gallery-main {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-sage);
+}
+.gallery-main img {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+}
+.gallery-count {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  background: var(--color-ink);
+  color: var(--color-card);
+  border-radius: var(--radius-button);
+  padding: var(--space-1) var(--space-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.gallery-thumb {
+  width: 96px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.gallery-thumb[aria-pressed='true'] {
+  border-color: var(--color-ink);
+}
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-info h1 {
+  font-size: 36px;
+}
+.project-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.project-author .avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+.project-description {
+  white-space: pre-wrap; /* keeps the line breaks the author typed */
+  overflow-wrap: anywhere;
+}
+.tag {
+  display: inline-block;
+  background: var(--color-pink);
+  border-radius: var(--radius-button);
+  padding: var(--space-1) var(--space-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---- Share form ---- */
+/* ".form-field label" in auth.css would turn the upload box into a plain block, so be more specific. */
+.share-form {
+  max-width: 760px;
+}
+.share-form .form-field {
+  margin-bottom: var(--space-4);
+}
+.field-label,
+.share-form .form-field label:not(.dropzone) {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+.share-form input[type='text'],
+.share-form input:not([type]),
+.share-form textarea,
+.share-form select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-card);
+  border: 1px solid var(--color-input-line);
+  border-radius: 12px;
+}
+.share-form textarea {
+  resize: vertical;
+}
+.share-form [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.share-form .form-field .dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  color: var(--color-ink-soft);
+  border: 2px dashed var(--color-sage);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+.dropzone strong {
+  color: var(--color-ink);
+}
+.dropzone input {
+  /* Visually hidden, still usable with the keyboard. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.photo-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+}
+.photo-previews li {
+  position: relative;
+}
+.photo-previews img {
+  display: block;
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.photo-remove {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-4);
+}
+
+/* The header (Layout.jsx) is wider than a phone once the user is logged in.
+   Let it wrap instead of pushing the whole page sideways. */
+@media (max-width: 700px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .site-nav {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+  .site-nav .auth-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 800px) {
+  .project-page {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .explore-header h1 {
+    font-size: 32px;
+  }
+}

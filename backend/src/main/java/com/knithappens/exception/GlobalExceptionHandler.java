@@ -12,6 +12,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 /** One place that turns exceptions into the API error format. Statuses: 400, 404, 409. */
 @RestControllerAdvice
@@ -43,6 +44,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidPhotoException.class)
     public ResponseEntity<ErrorResponse> invalidPhoto(InvalidPhotoException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    /** A photo (or the whole upload) is bigger than the limit in application.properties (UC4, A2). */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> uploadTooBig(MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse("Photos must be JPG, PNG or WebP and at most 5 MB each."));
     }
 
     @ExceptionHandler({EmailAlreadyUsedException.class, UsernameAlreadyUsedException.class})

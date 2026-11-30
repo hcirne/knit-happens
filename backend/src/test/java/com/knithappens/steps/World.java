@@ -4,13 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import io.cucumber.spring.ScenarioScope;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpSession;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockHttpSession;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.stereotype.Component;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -18,9 +23,10 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 /**
- * One World per scenario: what "the user" typed, the login cookies, and the last answer of the API.
+ * One World per scenario: what "the user" typed, the login, and the last answer of the API.
  * It talks to the real controllers through MockMvc and behaves like a browser:
- * it first reads the XSRF-TOKEN cookie and then sends it back in the X-XSRF-TOKEN header.
+ * it first reads the XSRF-TOKEN cookie and then sends it back in the X-XSRF-TOKEN header,
+ * and it keeps the login session between requests.
  */
 @Component
 @ScenarioScope
@@ -35,10 +41,17 @@ public class World {
     /** What the user typed into the form. */
     public final Map<String, String> form = new LinkedHashMap<>();
 
+    /** The photos the user chose in the upload field (UC-04). */
+    public final List<MockMultipartFile> photos = new ArrayList<>();
+
+    /** The id of the account the user is logged in with (set by the login step). */
+    public Long userId;
+
     public int status;
     public String body = "";
     private Cookie csrfCookie;
     private Cookie sessionCookie;
+    private MockHttpSession session;
 
     public World(MockMvc mockMvc) {
         this.mockMvc = mockMvc;
@@ -57,6 +70,8 @@ public class World {
 
     public void forgetLogin() {
         sessionCookie = null;
+        session = null;
+        userId = null;
     }
 
     public void postJson(String path, String json) throws Exception {
@@ -66,6 +81,27 @@ public class World {
                 .content(json)
                 .header("X-XSRF-TOKEN", csrfCookie.getValue());
         request.cookie(sessionCookie == null ? new Cookie[] {csrfCookie} : new Cookie[] {csrfCookie, sessionCookie});
+        if (session != null) {
+            request.session(session);
+        }
+        remember(mockMvc.perform(request).andReturn());
+    }
+
+    /** Sends a form with files, like the browser does for the share form (UC-04). */
+    public void postMultipart(String path, Map<String, String> fields, List<MockMultipartFile> files) throws Exception {
+        ensureCsrfCookie();
+        var request = MockMvcRequestBuilders.multipart(path);
+        for (MockMultipartFile file : files) {
+            request.file(file);
+        }
+        for (Map.Entry<String, String> field : fields.entrySet()) {
+            request.param(field.getKey(), field.getValue());
+        }
+        request.header("X-XSRF-TOKEN", csrfCookie.getValue());
+        request.cookie(sessionCookie == null ? new Cookie[] {csrfCookie} : new Cookie[] {csrfCookie, sessionCookie});
+        if (session != null) {
+            request.session(session);
+        }
         remember(mockMvc.perform(request).andReturn());
     }
 
@@ -74,14 +110,22 @@ public class World {
         if (sessionCookie != null) {
             request.cookie(sessionCookie);
         }
+        if (session != null) {
+            request.session(session);
+        }
         remember(mockMvc.perform(request).andReturn());
     }
 
-    /** Like a browser after login: keep the session cookie of the last answer. */
+    /** Like a browser after login: keep the session of the last answer. */
     public void keepSessionFromLastAnswer(MvcResult result) {
-        Cookie session = result.getResponse().getCookie("JSESSIONID");
-        if (session != null) {
-            sessionCookie = session;
+        Cookie cookie = result.getResponse().getCookie("JSESSIONID");
+        if (cookie != null) {
+            sessionCookie = cookie;
+        }
+        // MockMvc does not send a Set-Cookie header for the session, so keep the session object itself.
+        HttpSession current = result.getRequest().getSession(false);
+        if (current instanceof MockHttpSession mockSession) {
+            session = mockSession;
         }
     }
 
