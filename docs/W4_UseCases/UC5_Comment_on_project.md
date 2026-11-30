@@ -2,7 +2,7 @@
 
 **Type:** CRUD – Create (creates a comment)
 **Primary actor:** Registered User
-**Related use cases:** UC2 (the user must be logged in), UC3 (the user opens the project from the feed)
+**Related use cases:** UC2 (the user must be logged in), UC3 (this use case `<<extend>>`s UC3 at its extension point "Project details shown")
 
 ## 1. Use-Case Name
 Comment on project
@@ -10,7 +10,7 @@ Comment on project
 ### 1.1 Brief Description
 A Registered User writes a comment on a shared project to give feedback. After posting, the comment is visible under the project for everyone.
 
-Behavior as executable scenarios: [UC5 feature file](features/uc5_comment_on_project.feature)
+Behavior as executable scenarios: [UC5 feature file](../features/uc5_comment_on_project.feature)
 
 ## 2. Flow of Events
 
@@ -33,15 +33,15 @@ Behavior as executable scenarios: [UC5 feature file](features/uc5_comment_on_pro
 ### 2.4 Alternative Flows
 
 **A1: Comment is invalid** (at step 5)
-1. The system rejects the comment (for example, it is empty or too long) and shows a validation error.
+1. The system rejects the comment (it is empty or too long) and shows the validation error "Write a comment (max. 500 characters)."
 2. The flow continues at step 3.
 
 **A2: Project was removed** (at step 4)
-1. The system shows an error that the project no longer exists.
+1. The system shows the error "This project no longer exists."
 2. The use case ends.
 
 ## 3. Special Requirements
-- Maximum comment length: *tbd*.
+- Maximum comment length: 500 characters, after removing spaces at the start and end (*proposal until the team confirms it*).
 - Comments are plain text and are escaped when displayed, so they cannot inject code.
 - Moderation, editing and deleting comments are out of scope for this project.
 
@@ -54,4 +54,4 @@ Behavior as executable scenarios: [UC5 feature file](features/uc5_comment_on_pro
 - **Failure:** No comment is saved.
 
 ## 6. Extension Points
-None.
+None. This use case is itself an extension of UC3 at "Project details shown".
