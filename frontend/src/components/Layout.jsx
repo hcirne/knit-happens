@@ -13,8 +13,7 @@ export default function Layout() {
           <nav className="site-nav">
             <Link to="/">Explore</Link>
             <Link to="/projects/new">Share project</Link>
-            <Link to="/login">Log in</Link>
-            <Link to="/register">Sign up</Link>
+            <AuthNav />
           </nav>
         </div>
       </header>
