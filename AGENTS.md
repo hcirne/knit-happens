@@ -29,11 +29,13 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 |---|---|---|---|---|
 | UC-01 Create account | Done | Done | Written | Not yet |
 | UC-02 Log in | Done | Done | Not started | No |
-| UC-03 Explore projects | Not started | Not started | Not started | No |
-| UC-04 Share project | Not started | Not started | Not started | No |
+| UC-03 Explore projects | Written | Written | Written | Not yet |
+| UC-04 Share project | Written | Written | Written | Not yet |
 | UC-05 Comment on project | Not started | Not started | Not started | No |
 
 Midterm priority: UC-01 and UC-04 must have passing Cucumber tests. UC-03 and UC-05 follow. UC-02 is used as a helper for logged-in steps.
+
+**UC-03 and UC-04 are Written but not yet run.** The React pages were checked in a browser against a stand-in server that follows the API below, not against the real backend. The Java code was only syntax-checked. Change the rows to Done after `./mvnw verify` passes and a photo upload works in the browser.
 
 ## Where the MVC parts live
 Spring Boot owns the architecture. Put every new class in the package for its role, under `backend/src/main/java/com/knithappens/`:
@@ -46,7 +48,7 @@ Spring Boot owns the architecture. Put every new class in the package for its ro
 | **Controller** | `controller/` | `@RestController` classes: receive the request, call a service, return a DTO. No business rules. |
 | **View** | `frontend/src/` | React pages and components that render the JSON. No business rules. |
 | View boundary | `dto/` | Request and response records: exactly the data the View sends and receives |
-| Cross-cutting | `exception/`, `security/`, `storage/` | Domain exceptions and their handler, Spring Security, photo storage |
+| Cross-cutting | `exception/`, `security/`, `storage/` | Domain exceptions and their handler, Spring Security, photo storage (`PhotoStorage` interface, `LocalPhotoStorage`, `ImageType` checks the first bytes of a file) |
 
 The schema itself lives in `backend/src/main/resources/db/migration/`.
 
@@ -65,9 +67,9 @@ The schema itself lives in `backend/src/main/resources/db/migration/`.
 | `POST /api/auth/login` `{ email, password }` → 200 `{ user }` | UC-02 | Written |
 | `POST /api/auth/logout` → 204 | UC-02 | Written |
 | `GET /api/auth/me` → 200 `{ user }` (`user` is `null` for a visitor) | UC-02 | Written |
-| `GET /api/projects?category=&page=` and `GET /api/projects/{id}` | UC-03 | Not started |
-| `POST /api/projects` (multipart: title, description, category, photos) | UC-04 | Not started |
-| `GET /api/uploads/{fileName}` | UC-03, UC-04 | Not started |
+| `GET /api/projects?category=&page=` → 200 `{ projects, page, hasNext }`; `GET /api/projects/{id}` → 200 project, or 404 "This project is no longer available." | UC-03 | Written |
+| `POST /api/projects` (multipart: title, description, category, photos) → 201 project, 400 with `fields` (form) or `error` (photos), 401 when logged out | UC-04 | Written |
+| `GET /api/uploads/{fileName}` → the photo (only generated names; anything else is 404) | UC-03, UC-04 | Written |
 | `POST /api/projects/{id}/comments` `{ body }` | UC-05 | Not started |
 
 ## Commands
@@ -115,6 +117,8 @@ Tests live in `backend/src/test/java/com/knithappens/steps/`. They call the real
 - `src/api/` has the calls to the backend. Calls to the backend go through one helper that sends cookies and the CSRF header. **Known follow-up:** `src/api/authApi.js` has its own small helper next to `client.js`. Merge them into `client.js` after approval (it is shared code).
 - `src/auth/`: `AuthProvider` asks `/api/auth/me` once, `useAuth()` gives `{ user, loading, login, logout }`.
 - `src/components/`: `Layout`, `AuthNav` (login state in the header), `FormField` (label, input, error).
+- `src/api/projectsApi.js`: calls for the project endpoints (feed, one project, share). They use `client.js`, which also handles file uploads (`FormData`).
+- `src/styles/projects.css`: styles of the project pages. Uses only `theme.css` variables.
 - `src/pages/`: one file per page. Pages show what the server answers (`error`, `fields`). They do not decide what is valid.
 - Render user text as normal text. Never use `dangerouslySetInnerHTML`.
 

@@ -1,79 +1,68 @@
-# Knit Happens
+# UC-03 Explore projects and UC-04 Share project
 
-Knit Happens is a web app for knitters. Users share their projects with the materials and stores they used, buy and sell patterns (payments are simulated), and find yarn stores. It is a team project for a university software engineering module.
+Copy the files into your repo with the same folders (unzip into the repo root and choose "overwrite").
 
-**Stack:** Spring Boot 4.2 (Java, Maven) backend with Spring Data JPA, Flyway and Spring Security; React (Vite, plain CSS) frontend; PostgreSQL 17 in Docker; Cucumber-JVM tests with Testcontainers.
+## New files
+| File | What it is |
+|---|---|
+| `backend/.../storage/ImageType.java` | The three allowed formats, found by the first bytes of a file |
+| `backend/.../storage/PhotoStorage.java` | Interface: save, delete, load a photo |
+| `backend/.../storage/LocalPhotoStorage.java` | Keeps photos in the folder `knit.upload-dir` (random names) |
+| `backend/.../service/ProjectService.java` | Feed, details and sharing (all the rules) |
+| `backend/.../controller/ProjectController.java` | `GET /api/projects`, `GET /api/projects/{id}`, `POST /api/projects` |
+| `backend/.../controller/UploadController.java` | `GET /api/uploads/{fileName}` |
+| `backend/.../dto/` | `ProjectCardResponse`, `ProjectDetailResponse`, `FeedResponse`, `PhotoUrls` |
+| `backend/src/test/.../storage/ImageTypeTest.java` | 7 unit tests for the format check |
+| `backend/src/test/.../steps/LoginSteps.java` | "I am logged in as a registered user" |
+| `backend/src/test/.../steps/ShareProjectSteps.java` | Steps of UC-04 |
+| `backend/src/test/.../steps/ExploreProjectsSteps.java` | Steps of UC-03 |
+| `frontend/src/api/projectsApi.js` | Calls for the project endpoints |
+| `frontend/src/pages/ExplorePage.jsx`, `ProjectPage.jsx`, `ShareProjectPage.jsx` | The three pages |
+| `frontend/src/components/ProjectCard.jsx`, `avatar.js` | Feed card and avatar helpers |
+| `frontend/src/styles/projects.css` | Styles for these pages |
 
-**Rebuild status:** the app was a Next.js prototype and is being rebuilt on Spring Boot and React (plan: [`docs/rebuild/REBUILD_PLAN.md`](docs/rebuild/REBUILD_PLAN.md), adjustments: [`docs/rebuild/SETUP_ADJUSTMENTS.md`](docs/rebuild/SETUP_ADJUSTMENTS.md)). The old prototype is kept in the branch `archive/nextjs-prototype`. Right now only the skeletons exist: the database schema, `GET /api/health`, and a React page that calls it. The use case endpoints and pages are rebuilt in the next phases.
+## Changed files (shared code: tell your teammate before merging)
+| File | What changed |
+|---|---|
+| `backend/.../exception/GlobalExceptionHandler.java` | One new handler: a photo bigger than 5 MB gives 400 "Each photo must be 5 MB or smaller." |
+| `backend/.../repository/ProjectRepository.java` | `@EntityGraph` loads the author with the feed query, and `countByAuthorId` (used by the tests) |
+| `backend/src/test/.../steps/World.java` | Keeps the login session, can send a multipart form, has `photos` and `userId` |
+| `backend/src/test/.../steps/PressSteps.java` | New button "Publish" |
+| `backend/src/test/.../steps/CucumberSpringConfiguration.java` | Test photos go to `target/test-uploads` |
+| `frontend/src/App.jsx` | Routes `/` (feed), `/projects/new`, `/projects/:id`. Same as the one in main plus 3 routes. |
+| `docs/features/uc3_explore_projects.feature`, `uc4_share_project.feature` | Your teammate's latest versions (KH-127) with only `@wip` removed. They replace the files in the repo. |
+| `AGENTS.md` | Status table, endpoints, folders |
 
-## Prerequisites
+`frontend/src/pages/HomePage.jsx` (the "Backend is running" check) is not used any more. You can delete it.
+`SecurityConfig` did not need a change: it already allows `GET /api/projects/**` and `GET /api/uploads/**` for everyone, and `POST /api/projects` needs a login.
 
-- JDK 21 or newer (the Maven wrapper `./mvnw` downloads Maven itself)
-- Docker (it must be running; it also runs the tests' database)
-- Node.js 22.22 or newer with npm (needed by React Router 8; Vite itself needs Node 20.19+)
-- git
+## Matches the updated specs (KH-127)
+The messages follow the UC3 and UC4 documents exactly: "No projects yet. Be the first to share one.", "This project is no longer available." (the page then returns to the feed), "Photos must be JPG, PNG or WebP and at most 5 MB each.", "Add at least one photo.", "At most 5 photos.", "Log in or create an account to comment." on the project page for visitors.
 
-## First-time setup
+## Before you start
+- Docker must be running. Run everything from the repo root first: `docker compose up -d --wait`
+- Both feature files (uc3, uc4) now run in `./mvnw verify`. The scenarios in uc2 and uc5 stay `@wip`.
 
-1. Clone the repository and open the folder in a terminal.
-2. Create your local env file. Both Docker Compose and the backend read it. Never commit `.env`.
-   ```bash
-   cp .env.example .env
-   ```
-3. Start PostgreSQL and wait until it is ready:
-   ```bash
-   docker compose up -d --wait
-   ```
-   **Do you still have the database of the old Next.js version?** Reset it once with `docker compose down -v`, then run the command above again. Flyway needs an empty schema and would stop on the old Prisma tables.
-4. Start the backend (Flyway creates the tables on the first start):
-   ```bash
-   cd backend
-   ./mvnw spring-boot:run
-   ```
-   Check it: http://localhost:8080/api/health shows `{"status":"ok"}`.
-5. In a second terminal, start the frontend:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   Open http://localhost:5173. The page should say "Backend is running." The dev server forwards `/api` requests to the backend on port 8080.
+## What to expect
+`cd backend` then `./mvnw verify`:
+- 7 new unit tests (`ImageTypeTest`) pass.
+- 8 new Cucumber scenarios pass: 4 for UC-03 and 4 for UC-04 (they match the feature files from KH-127).
+- `BUILD SUCCESS`.
 
-## Tests
+Then try it by hand (backend with `./mvnw spring-boot:run`, frontend with `npm run dev`):
+1. Open http://localhost:5173. With an empty database you see "No projects have been shared yet."
+2. Log in, open "Share project", choose a photo, fill title and description, press Publish.
+3. The feed shows the card. Click it to see the project page. Photos are saved in `backend/uploads/` (not committed).
+4. Try a text file renamed to `.jpg` (you should see "Photos must be JPG, PNG or WebP.") and an empty description.
 
-```bash
-cd backend
-./mvnw verify
-```
+## Commit order (our TDD evidence)
+1. Commit 1 (red): the two feature files without `@wip`, the step classes, `World`, `PressSteps`, `CucumberSpringConfiguration`. `./mvnw verify` fails because the endpoints do not exist yet. Save a screenshot of the red run.
+2. Commit 2 (green): everything under `backend/src/main`. `./mvnw verify` passes. Save a screenshot of the green run.
+3. Commit 3: the frontend files and the documents.
 
-This runs the Spring Boot tests and the Cucumber scenarios against a real PostgreSQL started by Testcontainers, so Docker must be running. The report is written to `backend/target/cucumber-report.html`. The feature files are in [`docs/features/`](docs/features/). Scenarios tagged `@wip` have no step definitions yet and are skipped.
-
-For the frontend: `npm run lint` and `npm run build` (in `frontend/`).
-
-## Useful commands
-
-```bash
-docker compose logs -f db   # follow the database logs
-docker compose down         # stop Postgres, keep the data
-docker compose down -v      # stop Postgres and DELETE all data
-```
-
-To stop the backend or the frontend, press Ctrl+C in its terminal.
-
-If port 5432 is already used on your machine, change `POSTGRES_PORT` in `.env` and run `docker compose up -d --wait` again. The backend reads the same value.
-
-## Current limitations
-
-- Only the health endpoint and the skeleton pages exist. Registration, login, projects and comments come with the next phases.
-- The app runs locally only. Public deployment (Docker on a Linux server with GitHub Actions CI/CD) is planned for semester 2.
-
-## Project docs
-
-- [`AGENTS.md`](AGENTS.md): team and agent conventions
-- [`docs/rebuild/REBUILD_PLAN.md`](docs/rebuild/REBUILD_PLAN.md): the rebuild plan
-- [`docs/W4_UseCases/`](docs/W4_UseCases/): the use cases (source of truth)
-- [`docs/W4_UseCases/SoftwareRequirementsSpecification.md`](docs/W4_UseCases/SoftwareRequirementsSpecification.md): requirements
-- [`docs/features/`](docs/features/): Gherkin feature files
-- [`docs/W3_UseCaseDiagram.png`](docs/W3_UseCaseDiagram.png): use case diagram
-- [`docs/architecture/Architecture.md`](docs/architecture/Architecture.md): software architecture document (describes the old Next.js version until it is regenerated)
-- [`docs/mockups/`](docs/mockups/): UI mockups
+## What is checked and what is not
+- Checked: `npm run lint` and `npm run build` pass. The three pages were tried in a real browser (Chromium) against a stand-in server that behaves like the API described in `AGENTS.md`: 15 checks (feed, filter, project page, gallery, missing project, login needed, missing description, wrong photo, publish, cancel, phone width).
+- Checked: the format detection (`ImageType`) was compiled and run on a PNG, a JPG, a WebP, a WAV file, text and empty files.
+- **Not run:** all Java code that needs Spring. It was only checked for syntax. If `./mvnw verify` shows errors, send me the first `ERROR` lines.
+- **Not run:** the pages against the real backend.
+- Places to look first if something fails: multipart handling in `World.postMultipart`, the `@EntityGraph` queries in `ProjectRepository`, the new handler in `GlobalExceptionHandler` (Spring 7 class names), and the file upload limit (`spring.servlet.multipart.max-file-size=5MB` is already in `application.properties`).

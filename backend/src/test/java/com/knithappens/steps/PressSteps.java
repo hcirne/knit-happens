@@ -3,6 +3,8 @@ package com.knithappens.steps;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import io.cucumber.java.en.When;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /** One step for all buttons. Each button sends what the matching screen would send. */
 public class PressSteps {
@@ -17,7 +19,15 @@ public class PressSteps {
     public void iPress(String button) throws Exception {
         switch (button) {
             case "Create account" -> world.postJson("/api/auth/register", World.json(world.form));
-            // Add "Log in", "Publish" and "Post" here when UC2, UC4 and UC5 are implemented.
+            case "Publish" -> {
+                // The share form always sends a category (the dropdown has one selected).
+                Map<String, String> fields = new LinkedHashMap<>(world.form);
+                fields.putIfAbsent("category", "SWEATERS");
+                world.postMultipart("/api/projects", fields, world.photos);
+            }
+            // "Cancel" only leaves the page. Nothing is sent to the server, so there is nothing to call.
+            case "Cancel" -> world.photos.clear();
+            // Add "Log in" and "Post" here when UC2 and UC5 get their scenarios.
             default -> fail("No API call is defined for the button \"" + button + "\" yet.");
         }
     }
