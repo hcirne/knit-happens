@@ -1,0 +1,76 @@
+/* Styles for the account pages and the header login state.
+   The --kh-* values are fallbacks from our UI kit. Map them to the variables in theme.css
+   (for example: --kh-accent: var(--your-accent-token)) so there is one source for colors. */
+:root {
+  --kh-accent: #b5442d;
+  --kh-accent-dark: #8f3523;
+  --kh-surface: #faf5ec;
+  --kh-text: #2e2a27;
+  --kh-muted: #6b625a;
+  --kh-error: #a1261a;
+  --kh-success: #2f6b3a;
+  --kh-border: #cfc4b3;
+}
+
+.auth-card {
+  max-width: 28rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: var(--kh-surface);
+  color: var(--kh-text);
+  border-radius: 16px;
+}
+.auth-card h1 { margin-top: 0; }
+.auth-intro { color: var(--kh-muted); }
+
+.form-field { margin-bottom: 1rem; }
+.form-field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.form-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--kh-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--kh-text);
+}
+.form-field input[aria-invalid="true"] { border-color: var(--kh-error); }
+.form-field input:focus-visible,
+.button:focus-visible,
+.auth-nav button:focus-visible { outline: 3px solid var(--kh-accent); outline-offset: 2px; }
+
+.form-hint { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--kh-muted); }
+.form-error { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--kh-error); }
+.form-success { color: var(--kh-success); font-weight: 600; }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--kh-accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.button:hover { background: var(--kh-accent-dark); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+.auth-switch { margin-top: 1.25rem; font-size: 0.95rem; }
+
+.auth-nav { display: flex; gap: 1rem; align-items: center; }
+.auth-nav button {
+  font: inherit;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .auth-card { margin: 1rem; padding: 1rem; }
+}
