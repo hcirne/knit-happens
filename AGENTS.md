@@ -20,15 +20,15 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 |---|---|---|
 | Project skeleton (Spring Boot, Flyway V1 with 4 tables, health endpoint, Vite React app, `/api` proxy) | Done | Verified in the setup: `./mvnw verify`, `npm run lint`, `npm run build` pass. |
 | Cucumber setup (runner, Testcontainers, smoke scenario) | Done | `docs/features/` is on the test classpath. |
-| Domain layer: `model/`, `repository/`, `service/Limits`, `exception/` | Written | Entities carry their own rules (`Project.addPhoto`, `Comment` length check). 11 unit tests and 5 database tests exist. |
-| Auth API: register, login, logout, me; `SecurityConfig` with CSRF for the SPA; `GlobalExceptionHandler` | Written | Not yet run against Spring Boot 4.2. First places to check if something fails: CSRF classes in `SecurityConfig`, MockMvc imports in the tests, Hibernate `validate` for `Instant` columns. |
-| React: `AuthProvider`, `AuthNav`, `FormField`, Register page, Login page | Written | Browser-tested against `frontend/dev-mock/mock-api.mjs`, **not yet against the real backend**. |
-| Cucumber steps for UC-01 (`World`, `CommonSteps`, `PressSteps`, `CreateAccountSteps`) | Written | `@wip` removed from `uc1_create_account.feature` once they pass. |
+| Domain layer: `model/`, `repository/`, `service/Limits`, `exception/` | Done | Entities carry their own rules (`Project.addPhoto`, `Comment` length check). 11 unit tests and 5 database tests pass in `./mvnw verify` (2026-11-30). |
+| Auth API: register, login, logout, me; `SecurityConfig` with CSRF for the SPA; `GlobalExceptionHandler` | Done | The app starts and `./mvnw verify` passes. Register and login were tried by hand in the browser against the real backend. Logout and the duplicate-email and weak-password errors are not yet covered by automated tests. |
+| React: `AuthProvider`, `AuthNav`, `FormField`, Register page, Login page | Done | Wired into `main.jsx`, `App.jsx` and `Layout.jsx`. `npm run lint` and `npm run build` pass. Register and login work in the browser against the real backend. |
+| Cucumber steps for UC-01 (`World`, `CommonSteps`, `PressSteps`, `CreateAccountSteps`) | Written | Change to **Done** when the 4 UC-01 scenarios run and pass in `./mvnw verify` with `@wip` removed from `uc1_create_account.feature`. |
 
 | Use case | Backend | React page | Cucumber steps | Feature `@wip` removed |
 |---|---|---|---|---|
-| UC-01 Create account | Written | Written | Written | Not yet |
-| UC-02 Log in | Written | Written | Not started | No |
+| UC-01 Create account | Done | Done | Written | Not yet |
+| UC-02 Log in | Done | Done | Not started | No |
 | UC-03 Explore projects | Not started | Not started | Not started | No |
 | UC-04 Share project | Not started | Not started | Not started | No |
 | UC-05 Comment on project | Not started | Not started | Not started | No |
@@ -84,7 +84,7 @@ cd frontend && npm run build
 
 Cucumber scenarios tagged `@wip` (steps not written yet) or `@needs-empty-db` are skipped by the runner. Remove `@wip` from a feature when its steps are done.
 
-To work on the React pages before the backend exists, run `node frontend/dev-mock/mock-api.mjs` instead of the backend. It fakes only the auth endpoints, keeps data in memory, and is not part of the app.
+The React pages need the running backend. A mock API for working without it (`frontend/dev-mock/mock-api.mjs`) was written but is **not in the repository**.
 
 ## Use cases (current milestone)
 | ID    | Use case                    |
