@@ -19,9 +19,13 @@ node "Client PC" <<device>> as client {
   node "Web browser" <<executionEnvironment>> as browser
 }
 
-node "Developer machine (macOS/Linux)" <<device>> as dev {
+node "Developer machine (Windows/macOS/Linux)" <<device>> as dev {
   node "Node.js" <<executionEnvironment>> as nodejs {
-    artifact "Next.js app\n(npm run dev)\nport 3000" as app
+    artifact "React app (View)\nVite dev server\n(npm run dev)\nport 5173" as app
+  }
+  node "Java 21 (JVM)" <<executionEnvironment>> as jvm {
+    artifact "Spring Boot app\nModel + Controller\n(./mvnw spring-boot:run)\nport 8080" as api
+    artifact "Photo folder\nbackend/uploads" as photos
   }
   node "Docker Engine" <<executionEnvironment>> as docker {
     node "knit-happens-db\n(postgres:17-alpine)\nport 127.0.0.1:5432" <<container>> as pg {
@@ -31,8 +35,10 @@ node "Developer machine (macOS/Linux)" <<device>> as dev {
   }
 }
 
-browser --> app : HTTP :3000
-app --> pg : TCP 127.0.0.1:5432 (Prisma)
+browser --> app : HTTP :5173 (pages)
+app --> api : /api proxy to :8080\n(JSON, session cookie)
+api --> pg : TCP 127.0.0.1:5432\n(JDBC, Flyway)
+api --> photos : file read/write
 
 note bottom of client
   In the local demo the browser and the

@@ -23,19 +23,22 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 | Domain layer: `model/`, `repository/`, `service/Limits`, `exception/` | Done | Entities carry their own rules (`Project.addPhoto`, `Comment` length check). 11 unit tests and 5 database tests pass in `./mvnw verify` (2026-11-30). |
 | Auth API: register, login, logout, me; `SecurityConfig` with CSRF for the SPA; `GlobalExceptionHandler` | Done | The app starts and `./mvnw verify` passes. Register and login were tried by hand in the browser against the real backend. Logout and the duplicate-email and weak-password errors are not yet covered by automated tests. |
 | React: `AuthProvider`, `AuthNav`, `FormField`, Register page, Login page | Done | Wired into `main.jsx`, `App.jsx` and `Layout.jsx`. `npm run lint` and `npm run build` pass. Register and login work in the browser against the real backend. |
-| Cucumber steps for UC-01 (`World`, `CommonSteps`, `PressSteps`, `CreateAccountSteps`) | Written | Change to **Done** when the 4 UC-01 scenarios run and pass in `./mvnw verify` with `@wip` removed from `uc1_create_account.feature`. |
+| Cucumber steps for UC-01 (`World`, `CommonSteps`, `PressSteps`, `CreateAccountSteps`) | Written | `@wip` is removed from `uc1_create_account.feature`. Change to **Done** when the 4 UC-01 scenarios are shown passing in `./mvnw verify`. |
+| Documents: SRS, use case documents, architecture document, class, EER, deployment and sequence diagrams | Done | Rewritten for Spring Boot and React (`docs/architecture/`, `docs/W4_UseCases/`). The class and EER diagrams are drawn by hand: update them with every new entity or migration. |
 
 | Use case | Backend | React page | Cucumber steps | Feature `@wip` removed |
 |---|---|---|---|---|
-| UC-01 Create account | Done | Done | Written | Not yet |
+| UC-01 Create account | Done | Done | Written | Yes |
 | UC-02 Log in | Done | Done | Not started | No |
-| UC-03 Explore projects | Written | Written | Written | Not yet |
-| UC-04 Share project | Written | Written | Written | Not yet |
+| UC-03 Explore projects | Written | Written | Written | Yes |
+| UC-04 Share project | Written | Written | Written | Yes |
 | UC-05 Comment on project | Not started | Not started | Not started | No |
 
 Midterm priority: UC-01 and UC-04 must have passing Cucumber tests. UC-03 and UC-05 follow. UC-02 is used as a helper for logged-in steps.
 
-**UC-03 and UC-04 are Written but not yet run.** The React pages were checked in a browser against a stand-in server that follows the API below, not against the real backend. The Java code was only syntax-checked. Change the rows to Done after `./mvnw verify` passes and a photo upload works in the browser.
+**UC-03 and UC-04 are Written but not yet confirmed.** The React pages were checked in a browser against a stand-in server that follows the API below, not against the real backend. Change the rows to Done after `./mvnw verify` shows their scenarios passing and a photo upload works in the browser against the real backend. Only UC-02 and UC-05 still carry `@wip`.
+
+The architecture, with diagrams, is described in `docs/architecture/Architecture.md`. Keep it in line with the code.
 
 ## Where the MVC parts live
 Spring Boot owns the architecture. Put every new class in the package for its role, under `backend/src/main/java/com/knithappens/`:
