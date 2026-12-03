@@ -14,7 +14,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.util.List;
-import org.springframework.transaction.annotation.Transactional;
 
 /** UC-05: Comment on project. */
 public class CommentSteps {
@@ -63,7 +62,6 @@ public class CommentSteps {
     }
 
     @Then("my comment should be saved")
-    @Transactional(readOnly = true)
     public void myCommentShouldBeSaved() {
         assertEquals(201, world.status, world.body);
         List<Comment> saved = comments.findByProjectIdOrderByCreatedAtAsc(world.projectId);
@@ -88,7 +86,6 @@ public class CommentSteps {
     }
 
     @Then("no comment should be saved")
-    @Transactional(readOnly = true)
     public void noCommentShouldBeSaved() {
         assertTrue(comments.findAll().stream().noneMatch(c -> c.getAuthor().getId().equals(world.userId)),
                 "a comment of this user was saved");
