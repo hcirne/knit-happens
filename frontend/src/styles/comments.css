@@ -1,0 +1,94 @@
+/* Styles for the comment section on the project page (UC-05).
+   Colours, spacing and the card radius come from theme.css (a few sizes are set here). Buttons, avatars, .notice-error and .login-hint come from projects.css. */
+
+.comments {
+  margin-top: var(--space-4);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+.comments h2 {
+  font-size: 28px;
+  margin: 0 0 var(--space-1);
+}
+.comments-count,
+.comments-empty,
+.comment-hint,
+.comment-meta {
+  color: var(--color-ink-soft);
+}
+.comments-count {
+  margin: 0 0 var(--space-3);
+}
+
+/* ---- Form ---- */
+.comment-form {
+  margin-bottom: var(--space-4);
+}
+.comment-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-card);
+  border: 1px solid var(--color-input-line);
+  border-radius: 12px;
+  resize: vertical;
+}
+.comment-form textarea[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.comment-form textarea:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.comment-form .form-error {
+  color: var(--color-error); /* auth.css still uses a temporary fallback colour */
+}
+.comment-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.comment-hint {
+  font-size: 14px;
+}
+
+/* ---- List ---- */
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.comment {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.comment .avatar {
+  width: 36px;
+  height: 36px;
+}
+.comment-meta {
+  margin: 0;
+  font-size: 14px;
+}
+.comment-meta strong {
+  color: var(--color-ink);
+}
+.comment-body {
+  margin: var(--space-1) 0 0;
+  white-space: pre-wrap; /* keeps the line breaks the user typed */
+  overflow-wrap: anywhere;
+}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../api/client'
 import { fetchProject } from '../api/projectsApi'
-import { useAuth } from '../auth/authContext.js'
+import CommentSection from '../components/CommentSection'
 import { avatarClass, initials } from '../components/avatar'
 import '../styles/projects.css'
 
@@ -10,7 +10,6 @@ import '../styles/projects.css'
 export default function ProjectPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { user, loading } = useAuth()
   const [project, setProject] = useState(null)
   const [status, setStatus] = useState('loading') // 'loading', 'ok' or 'error'
   const [photoIndex, setPhotoIndex] = useState(0)
@@ -112,12 +111,9 @@ export default function ProjectPage() {
           <p>
             <span className="tag">{project.categoryLabel}</span>
           </p>
-          {/* UC-03 A3: a visitor who wants to interact is asked to log in. Comments themselves come with UC-05. */}
-          {!loading && !user && (
-            <p className="login-hint">
-              <Link to="/login">Log in</Link> or <Link to="/register">create an account</Link> to comment.
-            </p>
-          )}
+          {/* UC-05 extends UC-03 here ("Project details shown"). For a visitor it shows the
+              UC-03 A3 hint "Log in or create an account to comment." instead of the form. */}
+          <CommentSection projectId={project.id} />
         </section>
       </div>
     </>

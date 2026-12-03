@@ -32,11 +32,11 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 | UC-02 Log in | Done | Done | Done | Yes |
 | UC-03 Explore projects | Done | Done | Done | Yes |
 | UC-04 Share project | Done | Done | Done | Yes |
-| UC-05 Comment on project | Done | Not started | Done | Yes |
+| UC-05 Comment on project | Done | Done | Done | Yes |
 
 Midterm priority: UC-01 and UC-04 must have passing Cucumber tests. UC-03 and UC-05 follow. UC-02 is used as a helper for logged-in steps.
 
-**UC-01 to UC-04 are confirmed** (2026-12-02): all their scenarios pass in `./mvnw verify`, and a photo upload worked in the browser against the real backend. **UC-05 backend** (2026-12-02): its 3 scenarios pass in `./mvnw verify`. The comment form in React is not started. No feature carries `@wip` any more.
+**UC-01 to UC-04 are confirmed** (2026-12-02): all their scenarios pass in `./mvnw verify`, and a photo upload worked in the browser against the real backend. **UC-05 backend** (2026-12-02): its 3 scenarios pass in `./mvnw verify`. **UC-05 React** (KH-140, 2026-12-03): the comment list and form on the project page are done. `npm run lint` and `npm run build` pass, the API calls were checked with curl, and the page was checked in the browser. No feature carries `@wip` any more.
 
 The architecture, with diagrams, is described in `docs/architecture/Architecture.md`. Keep it in line with the code.
 
