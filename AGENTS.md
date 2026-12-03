@@ -32,11 +32,11 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 | UC-02 Log in | Done | Done | Done | Yes |
 | UC-03 Explore projects | Done | Done | Done | Yes |
 | UC-04 Share project | Done | Done | Done | Yes |
-| UC-05 Comment on project | Not started | Not started | Not started | No |
+| UC-05 Comment on project | Done | Not started | Done | Yes |
 
 Midterm priority: UC-01 and UC-04 must have passing Cucumber tests. UC-03 and UC-05 follow. UC-02 is used as a helper for logged-in steps.
 
-**UC-01 to UC-04 are confirmed** (2026-12-02): all their scenarios pass in `./mvnw verify`, and a photo upload worked in the browser against the real backend. Only UC-05 still carries `@wip`.
+**UC-01 to UC-04 are confirmed** (2026-12-02): all their scenarios pass in `./mvnw verify`, and a photo upload worked in the browser against the real backend. **UC-05 backend** (2026-12-02): its 3 scenarios pass in `./mvnw verify`. The comment form in React is not started. No feature carries `@wip` any more.
 
 The architecture, with diagrams, is described in `docs/architecture/Architecture.md`. Keep it in line with the code.
 
@@ -73,7 +73,8 @@ The schema itself lives in `backend/src/main/resources/db/migration/`.
 | `GET /api/projects?category=&page=` → 200 `{ projects, page, hasNext }`; `GET /api/projects/{id}` → 200 project, or 404 "This project is no longer available." | UC-03 | Done |
 | `POST /api/projects` (multipart: title, description, category, photos) → 201 project, 400 with `fields` (form) or `error` (photos), 401 when logged out | UC-04 | Done |
 | `GET /api/uploads/{fileName}` → the photo (only generated names; anything else is 404) | UC-03, UC-04 | Done |
-| `POST /api/projects/{id}/comments` `{ body }` | UC-05 | Not started |
+| `POST /api/projects/{id}/comments` `{ body }` → 201 comment `{ id, body, createdAt, author }`, 400 with `fields.body` "Write a comment (max. 500 characters).", 404 "This project no longer exists.", 401 when logged out | UC-05 | Done |
+| `GET /api/projects/{id}/comments` → 200 list of comments, oldest first; 404 "This project no longer exists." | UC-05 | Done |
 
 ## Commands
 ```bash

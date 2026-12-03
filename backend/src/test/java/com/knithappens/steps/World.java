@@ -47,6 +47,9 @@ public class World {
  
     /** The id of the account the user is logged in with (set by the login step). */
     public Long userId;
+
+    /** The project the user is looking at (UC-05). */
+    public Long projectId;
  
     public int status;
     public String body = "";
