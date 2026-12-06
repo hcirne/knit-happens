@@ -1,7 +1,9 @@
 # Presentation criteria
-Oral presentation: 10.12.
+Oral presentation: 10.12. \
+-> Finished and rehearsed 09.12. latest.
 
-Handout: 10.12.
+Handout: 10.12. \
+-> Finished and delivered 09.12.
 
 Oral Grade: (20% of total grade)
 1. Business Case
@@ -30,7 +32,7 @@ The client (lecturer) had the idea for your project. Lecturer invites three team
 ## Assessment topics
 - Business need
 	- vision
-	- use cases
+	- use cases (5)
 	- SRS (includes functionals and non-functionals, scope)
 - Project methodology, project management
 	- RUP. Explain why and what is RUP. Dont expect the client to know this.
