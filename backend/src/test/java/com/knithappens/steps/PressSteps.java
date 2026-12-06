@@ -27,7 +27,8 @@ public class PressSteps {
             }
             // "Cancel" only leaves the page. Nothing is sent to the server, so there is nothing to call.
             case "Cancel" -> world.photos.clear();
-            // Add "Log in" and "Post" here when UC2 and UC5 get their scenarios.
+            case "Log in" -> world.postJson("/api/auth/login", World.json(world.form));
+            case "Post" -> world.postJson("/api/projects/" + world.projectId + "/comments", World.json(world.form));
             default -> fail("No API call is defined for the button \"" + button + "\" yet.");
         }
     }
