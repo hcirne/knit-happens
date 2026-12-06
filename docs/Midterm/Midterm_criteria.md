@@ -2,21 +2,23 @@
 
 Midterm and Final consist of: written (80%) and oral (20%).
 
-Oral presentation: 10.12.
+Oral presentation: 10.12. \
+-> Finished and rehearsed 09.12. latest.
 
-Handout: 10.12.
+Handout: 10.12. \
+-> Finished and delivered 09.12.
 
-Written Handin (Blog): 20.12.
-
+Written Handin (Blog): 20.12. \
+-> Finished and delivered 19.12.
 
 ## Oral presentation
 
-See presentation criteria.
+See Presentation_criteria.md.
 
 
 ## Handout
 
-IMPORTANT: The night before starting your presentation, can you hand me one sheet of paper: These days its not paper but a **1-page PDF which I will print out at home just before we start. Please have it ready in your text channel the night before**. Yes, I like to keep notes on paper! Please keep the colouring including black low so my printer won’t die!
+IMPORTANT: The night before starting your presentation, you hand me one sheet of paper: These days its not paper but a **1-page PDF which I will print out at home just before we start. Please have it ready in your text channel the night before**. Yes, I like to keep notes on paper! Please keep the colouring including black low so my printer won’t die!
 
 1. your team name
 2. your team member names (EMAIL)
@@ -27,7 +29,7 @@ IMPORTANT: The night before starting your presentation, can you hand me one shee
 
 ## Written Handin (Blog)
 
-Midterm/Final as well as Retro Blog posts do not need peer review.
+**Midterm/Final as well as Retro Blog posts do not need peer review.**
 
 The written hand-in is the last blog entry for this semester.
 
