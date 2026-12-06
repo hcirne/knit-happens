@@ -1,0 +1,18 @@
+Oral: 10.12.
+- presentation
+- handout
+
+Written: 20.12. Blog Post -> Mostly links to git
+
+Presentation is 10% of grade.
+What is crucially missing regarding grading criteria?
+I still want to start at least with Hand-In and Presentation.
+
+Explain why and what is RUP.
+Dont expect the client to know this.
+
+Screencast only on testing.
+Demo needs to be Live.
+
+Only things in bold this semester.
+Bei den Sachen unten.
