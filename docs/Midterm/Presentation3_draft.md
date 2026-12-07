@@ -27,22 +27,21 @@ KNIT HAPPENS brings these fragemented activities together in a single platform t
 [Nice knitting picture]
 
 
-# Business need / Use cases (5) and scope, SRS: functional requirements
+# Business need / Use cases (5) and scope
 ## Focused foundation: the scope of use cases
 
-- Create an account
-- Log in
-- Explore projects
-- Share a project
-- Comment on a project
-
-// Maybe use case diagram
-// Maybe more details
+[Use case diagram]
 
 
-# Business need / SRS: non-functional requirements
-## Non-functional requirements
+# Business need / SRS: functional requirements, non-functional requirements
+## Requirements
 
+**Functional**
+- Visitors can explore projects without an account.
+- Publishing requires a title, description, category and photo.
+- Only authenticated users can share and comment.
+
+**Non-Functional**
 | Aspect          | Example                                    |
 | --------------- | ------------------------------------------ |
 | Usability       | Clear, field-specific input error messages |
@@ -53,7 +52,9 @@ KNIT HAPPENS brings these fragemented activities together in a single platform t
 # Project management / RUP and iterative development: explain what and why, without assuming client knowledge
 ## Structured development with room for change
 
-Rational Unified Process (RUP)
+**Rational Unified Process (RUP)**
+
+An iterative software development framework that organizes development into phases with clearly defined objectives.
 
 - Inception — Understand the vision and scope
 - Elaboration — Refine requirements and establish architecture
@@ -73,7 +74,7 @@ Iterative development allows us to identify problems early and adapt based on fe
 - Incremental implementation
 - Regular feedback and adaptation
 
-[Scrum picture like Erudite p. 7]
+[Scrum picture like Common Playground p. 7]
 [YouTrack logo]
 
 
@@ -92,7 +93,7 @@ Example: KH-124 — Comment API
 [Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request]
 
 # project evolution
-## Tracking our progress
+## Tracking cumulative effort
 
 [YouTrack cumulative effort chart, showing the different RUP disciplines over the semester]
 
@@ -140,7 +141,7 @@ Example: KH-124 — Comment API
 # Technical ability and quality / Automated functional testing: two use cases, Cucumber, feature files, screencast
 ## Automated functional testing
 
-[Actual test results, highlighting the executed use cases and successful scenarios]
+[Feature file screenshot]
 
 // Switch to screencast here.
 
