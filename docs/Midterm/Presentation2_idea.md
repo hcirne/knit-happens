@@ -11,8 +11,8 @@ Demo at the end to avoid switching back and forth and being flexible with time. 
 | Category | Goal |
 |---|---|
 | **Constraints** | Pass the assessment; stay within available time and energy; demo at the end. |
-| **Priority 1** | Cover the grading criteria with appropriate emphasis on the main points. |
-| **Priority 2** | Content quality: correctness, relevance, evidence and understandability. |
+| **Priority 1** | Cover most of the grading criteria with appropriate emphasis on the main points. |
+| **Priority 2** | Content quality like relevance, evidence, understandability, ... |
 | **Priority 3** | Narrative, client-oriented communication and presentation style. |
 | **Priority 4** | Visual quality of the slides. |
 
