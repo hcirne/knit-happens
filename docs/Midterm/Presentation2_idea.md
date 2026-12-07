@@ -1,5 +1,7 @@
 # Presentation ideas, structure, outline
 
+Decision: 15min slides, 5min demo
+
 ## Rationale
 
 Style: Narrative to establish trust for the simulated client setting. The criteria become part of the argument for why the client should hire us. An evidence-based pitch to the personas for the project. We communicate why what we have done should inspire confidence in our team and product.
