@@ -81,10 +81,7 @@ Not every slide needs to make an explicit argument about our competence. Some sl
 |---|---|---|
 | **LVL1 — Overall structure** | Narrative and communicative objectives | What do we want to communicate overall? |
 | **LVL2 — Content areas** | Topic and assessment coverage | What topics do we need to address? |
-| **LVL3 — Content conception** | Concrete project substance and representations | What is actually worth communicating and showing? |
 | **Slides** | Presentation-ready content | How do we communicate it effectively? |
-
-LVL3 should remain lightweight and exploratory. It is not a detailed slide specification. Individual slides, their number and layout emerge from the selected content.
 
 ## LVL1 Proposed structure
 
@@ -96,6 +93,9 @@ LVL3 should remain lightweight and exploratory. It is not a detailed slide speci
 | **4. Live demonstration** | Working result: Our approach produces a working, useful product. | User, all others |
 
 ## LVL2 Content areas
+
+- Title
+- Agenda
 
 ### Business need
 
@@ -113,7 +113,7 @@ LVL3 should remain lightweight and exploratory. It is not a detailed slide speci
 
 - Software architecture and MVC
 - Class diagram / visual representation of code
-- Architecture in action: show how it works for a specific use case
+- (Intermezzo) Why choose us?
 - Automated functional testing: two use cases, Cucumber, feature files, screencast
 
 ### Live demonstration
@@ -122,50 +122,7 @@ LVL3 should remain lightweight and exploratory. It is not a detailed slide speci
 - Live, 2–3 use cases (no login, CRUD counts as one)
 - Link to GitHub
 
+### End
 
-## LVL3 Content conception
-
-### Business need
-
-Establish a mental model of the product before presenting formal requirements.
-
-| Substance | Representation |
-|---|---|
-| Fragmented experience of knitters across platforms | Illustration from the knitter's perspective |
-| Knit Happens as an integrated solution | Conceptual visualization connecting community, patterns and materials |
-| Social foundation as the first development milestone | Overall use case diagram with highlighted semester scope |
-| Concrete functional and non-functional requirements | Selected meaningful examples from the SRS |
-
-### Project management
-
-Make our actual team, working process and project evolution tangible.
-
-| Substance | Representation |
-|---|---|
-| Team and responsibilities | Team members and roles |
-| RUP and the value of iterative development | RUP visualization connected to our actual project activities |
-| Project evolution and adaptability | Timeline of major development milestones, briefly including the architectural rebuild |
-| Sprint planning, work organization and progress | Actual YouTrack boards, tasks and selected meaningful charts |
-| Integrated development workflow | Concrete example connecting YouTrack, GitHub and IDE |
-
-Keep the architectural rebuild as evidence of adaptability, without overemphasizing it. Select YouTrack charts based on their actual communicative value.
-
-### Technical ability and quality
-
-Establish a clear mental model of the system, predominantly at the structural level, supplemented by selected concrete engineering examples.
-
-| Substance | Representation |
-|---|---|
-| System components, technologies and their relationships | Project-specific architecture diagram |
-| MVC and separation of responsibilities | MVC regions integrated into the architectural representation |
-| Internal code structure and object-oriented design | Class diagram with relevant architectural regions and relationships highlighted |
-| Concrete engineering decisions | Selected examples, e.g. storage abstraction or domain encapsulation |
-| Automated functional testing | Architecture with testing boundaries highlighted |
-| Expected behavior and actual verification | Gherkin feature files for two use cases and testing screencast |
-
-Prioritize structural understanding over detailed implementation walkthroughs. Reuse architectural representations where helpful. No dedicated sequence diagram is currently planned.
-
-### Live demonstration
-
-At the end of the presentation. Content and execution to be developed separately later.
+- Thanks and Links
 
