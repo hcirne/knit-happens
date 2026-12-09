@@ -90,7 +90,7 @@ Example: KH-124 — Comment API
 - Implementation committed afterwards
 - Pull request merged
 
-[Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request]
+??? [Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request]
 
 # project evolution
 ## Tracking cumulative effort
@@ -109,7 +109,6 @@ Example: KH-124 — Comment API
 | Spring Security    | Authentication and access control             |
 | Docker             | Reproducible database environment             |
 
-[Technology logos grouped according to their position in the system architecture]
 
 ## MVC
 - View: React application in the browser
@@ -141,23 +140,18 @@ Example: KH-124 — Comment API
 # Technical ability and quality / Automated functional testing: two use cases, Cucumber, feature files, screencast
 ## Automated functional testing
 
-[Feature file screenshot]
-
-// Switch to screencast here.
+Cucumber screencast
 
 
 # Live demonstration
 ## Live demo
 
-[Application screenshot]
-
-// Share → Explore → Comment
-// Live, 2–3 use cases (no login, CRUD counts as one)
+DEMO
 
 
 # Thanks and Links
 ## Thank you
-// Link to GitHub
-// Link to YouTrack
-// Link to blog.
+- Blog: https://knithappenscom.wordpress.com/
+- GitHub: https://github.com/hcirne/knit-happens
+- YouTrack: https://knithappens.youtrack.cloud/reports/
 
