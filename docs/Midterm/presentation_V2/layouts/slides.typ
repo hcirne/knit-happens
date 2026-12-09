@@ -1,107 +1,157 @@
-#let ink = rgb("#3f2c29")
-#let pink = rgb("#efc3ce")
-#let blush = rgb("#fcf3f5")
-#let border = rgb("#efe2e0")
+#let paper = rgb("#faf5ec")
+#let panel = rgb("#fffdf8")
+#let ink = rgb("#2e2a27")
+#let accent = rgb("#b5442d")
+#let rule = rgb("#d6c9bc")
 
 #let deck(body) = {
-  set document(title: "KNIT HAPPENS")
-  set page(width: 960pt, height: 540pt, margin: (x: 44pt, y: 34pt))
-  set text(font: "DejaVu Sans", size: 22pt, fill: ink)
-  set par(leading: 0.46em, spacing: 0.7em, justify: false)
-  set list(spacing: 0.48em)
-  show link: underline
+  set document(title: "KNIT HAPPENS", author: ("Henrique", "Mariana", "Fabian"))
+  set page(width: 960pt, height: 540pt, fill: paper)
+  set text(font: "Open Sans", size: 21pt, fill: ink, lang: "en")
+  set par(leading: 0.48em, spacing: 0.75em, justify: false)
+  set list(spacing: 0.7em)
   body
 }
 
-#let slide-heading(title) = block(below: 20pt)[
-  #heading(level: 1, outlined: false, text(size: 30pt, weight: "bold", title))
+#let display(body, size: 38pt, fill: ink) = text(
+  size: size, weight: 800, fill: fill, tracking: -0.035em, upper(body),
+)
+
+#let running-head = [
+  #grid(
+    columns: (1fr, auto),
+    text(size: 10pt, weight: "bold", tracking: 0.14em)[KNIT HAPPENS],
+    text(size: 10pt, tracking: 0.12em)[MIDTERM · DEC 2026],
+  )
   #v(7pt)
-  #rect(width: 52pt, height: 4pt, radius: 2pt, fill: pink, stroke: none)
+  #line(length: 100%, stroke: 2pt + accent)
 ]
 
-#let columns(left, right, widths: (1fr, 1fr), alignment: top) = grid(
+#let slide-heading(title, size: 38pt, gap: 22pt) = block(
+  below: gap,
+  heading(level: 1, outlined: false, display(title, size: size)),
+)
+
+#let slide(title, body, title-size: 38pt, gap: 22pt, x: 38pt, bottom: 28pt) = page(
+  margin: (x: x, top: 56pt, bottom: bottom),
+  header: running-head,
+  header-ascent: 28%,
+  [
+    #slide-heading(title, size: title-size, gap: gap)
+    #body
+  ],
+)
+
+#let columns(left, right, widths: (1fr, 1fr), gutter: 32pt, alignment: top) = grid(
   columns: widths,
-  column-gutter: 28pt,
+  column-gutter: gutter,
   align: alignment,
   left,
   right,
 )
 
-#let slide(title, body, margin: none, side-title: false) = {
-  pagebreak(weak: true)
-  let content = if side-title {
-    columns(slide-heading(title), body, widths: (1fr, 1.65fr), alignment: horizon)
-  } else {
-    slide-heading(title)
-    body
-  }
-  if margin != none {
-    set page(margin: margin)
-    content
-  } else {
-    content
-  }
-}
+#let photo(asset, height) = image(asset, width: 100%, height: height, fit: "cover", alt: "Black-and-white knitting photograph")
+#let figure(asset, height, alt: none) = align(center, image(
+  asset, width: 100%, height: height, fit: "contain", alt: alt,
+))
 
-#let cover(title, body) = {
-  set page(fill: blush)
-  align(center + horizon)[
-    #heading(level: 1, text(size: 62pt, weight: "bold", title))
-    #rect(width: 76pt, height: 5pt, radius: 2pt, fill: pink, stroke: none)
-    #v(16pt)
+#let photo-slide(title, asset, body) = page(
+  margin: (x: 38pt, top: 56pt, bottom: 28pt),
+  header: running-head,
+  header-ascent: 28%,
+  columns(widths: (1.25fr, 1fr), [
+    #slide-heading(title, gap: 24pt)
     #body
-  ]
-}
-
-#let figure(asset, height) = align(center, box(width: 100%, height: height, image(
-  asset,
-  width: 100%,
-  height: 100%,
-  fit: "contain",
-)))
-
-#let placeholder(height, description) = block(
-  width: 100%,
-  height: height,
-  breakable: false,
-  inset: 18pt,
-  radius: 10pt,
-  stroke: (paint: border, thickness: 1pt, dash: "dashed"),
-  fill: blush,
-  align(center + horizon, text(size: 18pt, description)),
+  ], photo(asset, 410pt)),
 )
 
-#let data-table(widths, headers, ..cells) = {
-  set text(size: 20pt)
-  table(
-    columns: widths,
-    inset: (x: 14pt, y: 11pt),
-    stroke: (top: none, bottom: 0.75pt + border, left: none, right: none),
-    fill: (_, row) => if row == 0 { blush },
-    table.header(..headers.map(strong)),
-    ..cells.pos(),
+#let photo-spread(asset, body, photo-left: false) = {
+  let copy = block(
+    width: 100%, height: 540pt, inset: (x: 40pt),
+    align(left + horizon, body),
+  )
+  let picture = photo(asset, 540pt)
+  page(
+    margin: 0pt,
+    if photo-left {
+      grid(columns: (330pt, 1fr), picture, copy)
+    } else {
+      grid(columns: (550pt, 1fr), copy, picture)
+    },
   )
 }
 
-#let workflow(stages) = {
-  let logos = stages.map(((_, logo)) => if logo != none { image(logo, height: 32pt) })
-  let labels = stages.map(((label, _)) => text(size: 16pt, weight: "semibold", label))
-  for index in range(stages.len() - 1) {
-    logos.insert(2 * index + 1, none)
-    labels.insert(2 * index + 1, text(size: 24pt)[→])
-  }
+#let agenda(items) = grid(
+  columns: (60pt, 1fr),
+  row-gutter: 25pt,
+  align: left + horizon,
+  ..items.enumerate().map(((i, item)) => (
+    text(size: 16pt, weight: "bold", fill: accent)[#numbering("01", i + 1)],
+    display(item, size: 27pt),
+  )).flatten(),
+)
+
+#let panel-card(title, body, height: auto, featured: false, outline: accent) = {
+  let foreground = if featured { paper } else { ink }
   block(
-    width: 100%,
-    inset: 14pt,
-    radius: 10pt,
-    fill: blush,
-    grid(
-      columns: (1fr, auto, 0.75fr, auto, 1.3fr, auto, 1.4fr, auto, 1.2fr),
-      column-gutter: 7pt,
-      row-gutter: 8pt,
-      align: center + horizon,
-      ..logos,
-      ..labels,
-    ),
+    width: 100%, height: height, inset: 20pt, breakable: false,
+    fill: if featured { ink } else { panel },
+    stroke: 1pt + outline,
+    [
+      #set text(size: 19pt, fill: foreground)
+      #block(below: 15pt, display(title, size: 22pt, fill: foreground))
+      #body
+    ],
   )
 }
+
+#let grouped-rows(rows) = grid(
+  columns: (205pt, 1fr),
+  inset: (x: 0pt, y: 17pt),
+  align: left + horizon,
+  stroke: (top: 1pt + rule),
+  grid.hline(y: 0, stroke: 1.5pt + accent),
+  ..rows.map(((label, value)) => (
+    display(label, size: 19pt, fill: accent),
+    text(size: 23pt, value),
+  )).flatten(),
+)
+
+#let workflow(stages) = {
+  let cards = stages.map(((tool, logo, title, action)) => block(
+    width: 100%, height: 232pt, inset: (x: 12pt, y: 24pt),
+    fill: panel, stroke: 1pt + accent,
+    align(center)[
+      #box(height: 52pt, align(horizon, image(logo, height: 40pt, alt: tool)))
+      #v(9pt)
+      #display(tool, size: 17pt, fill: accent)
+      #v(16pt)
+      #text(size: 19pt, weight: "bold", title)
+      #v(5pt)
+      #text(size: 17pt, action)
+    ],
+  ))
+  let arrow = text(size: 28pt, fill: accent)[→]
+  grid(
+    columns: (1fr, 37pt, 1fr, 37pt, 1fr),
+    align: center + horizon,
+    cards.at(0), arrow, cards.at(1), arrow, cards.at(2),
+  )
+}
+
+#let highlights(items) = grid(
+  columns: (1fr, 1fr, 1fr),
+  column-gutter: 28pt,
+  row-gutter: 32pt,
+  ..items.map(((title, body)) => block(width: 100%)[
+    #line(length: 100%, stroke: 1pt + accent)
+    #v(7pt)
+    #block(below: 7pt, display(title, size: 21pt))
+    #if body != none { text(size: 18pt, body) }
+  ]),
+)
+
+#let transition(title, label) = slide(title, block(
+  width: 100%, height: 325pt, fill: panel, stroke: 1pt + accent,
+  align(center + horizon, display(label, size: 30pt, fill: accent)),
+))

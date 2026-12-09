@@ -1,179 +1,179 @@
-#import "../layouts/slides.typ": cover, slide, columns, figure, placeholder, data-table, workflow
+#import "../layouts/slides.typ": accent, agenda, columns, display, figure, grouped-rows, highlights, panel-card, photo-slide, photo-spread, slide, transition, workflow
 
 #let youtrack-report = "https://knithappens.youtrack.cloud/reports/"
 
-#cover[KNIT HAPPENS][
-  KNIT HAPPENS
+#photo-spread("../resources/Knitting1.png")[
+  #set par(leading: 0.22em)
+  #display([Knit], size: 69pt) \
+  #display([Happens], size: 69pt, fill: accent)
 
-  The community platform for knitting enthusiasts.
+  #v(16pt)
+  #text(size: 18pt)[The community platform for knitting enthusiasts.]
 
-  Henrique · Mariana · Fabian
+  #v(75pt)
+  #display([Midterm presentation], size: 13pt) \
+  #text(size: 16pt)[Henrique · Mariana · Fabian]
 ]
 
-#slide[Agenda][
-  #v(26pt)
-  #set text(size: 27pt)
-  #set list(spacing: 0.65em)
-  - Business need
-  - Project management
-  - Project evolution
-  - Technical ability and quality
-  - Live demonstration
-  - Thanks and links
-]
-
-#slide[Client vision][
-  #columns(widths: (1.12fr, 1fr), alignment: horizon, [
-    #set text(size: 21pt)
-    Knitters currently use different platforms and miss interconnection.
-
-    KNIT HAPPENS brings these fragemented activities together in a single platform to create a wholesome knitting experience.
-
-    - A digital platform for knitting enthusiasts
-    - Discover inspiration and other knitting projects
-    - Share creations and exchange feedback
-    - Find patterns and materials in one place
-  ], grid(
-    columns: (1fr, 1fr),
-    column-gutter: 10pt,
-    image("../resources/Knitting1.png", width: 100%, height: 254pt, fit: "cover"),
-    image("../resources/Knitting2.png", width: 100%, height: 254pt, fit: "cover"),
+#slide(gap: 34pt)[Agenda][
+  #agenda((
+    [Business need],
+    [Project management],
+    [Project evolution],
+    [Technical ability and quality],
+    [Live demonstration],
+    [Thanks and links],
   ))
 ]
 
-#slide(side-title: true, margin: (x: 44pt, y: 20pt))[Focused foundation: the scope of use cases][
-  #figure("../resources/UseCaseDiagram.png", 494pt)
+#photo-slide([Client \ vision], "../resources/Knitting2.png")[
+  #block(below: 15pt, display(size: 21pt, fill: accent)[
+    One platform. \
+    One wholesome knitting experience.
+  ])
+
+  Knitters use different platforms for activities that belong together. Knit Happens brings them into a single community platform.
+
+  - Discover and share knitting projects
+  - Exchange inspiration and feedback
+  - Find patterns and materials
 ]
 
-#slide[Requirements][
-  *Functional*
+#slide(title-size: 30pt, gap: 8pt, bottom: 10pt)[Focused foundation: the scope of use cases][
+  #figure("../resources/UseCaseDiagram.png", 429pt, alt: "Knit Happens use case diagram")
+]
 
-  - Visitors can explore projects without an account.
-  - Publishing requires a title, description, category and photo.
-  - Only authenticated users can share and comment.
-
-  #v(12pt)
-  *Non-Functional*
-
-  #data-table(
-    (1fr, 2.5fr),
-    ([Aspect], [Example]),
-    [Usability], [Clear, field-specific input error messages],
-    [Security], [Passwords stored in hashed form],
-    [Maintainability], [Separation of responsibilities through MVC],
+#slide(gap: 38pt)[Requirements][
+  #columns(
+    panel-card([Functional], height: 310pt, outline: rgb("#8e8175"))[
+      - Visitors can explore projects without an account.
+      - Publishing requires a title, description, category and photo.
+      - Only authenticated users can share and comment.
+    ],
+    panel-card([Non-functional], height: 310pt)[
+      - *Usability* — Clear, field-specific input error messages
+      - *Security* — Passwords stored in hashed form
+      - *Maintainability* — Separation of responsibilities through MVC
+    ],
   )
 ]
 
-#slide[Structured development with room for change][
-  #columns(widths: (1fr, 1fr), alignment: horizon, [
-    #set text(size: 19pt)
-    *Rational Unified Process (RUP)*
+#slide(title-size: 32pt, gap: 22pt)[Structured development with room for change][
+  *Rational Unified Process (RUP)* organizes iterative development into four phases.
 
-    An iterative software development framework that organizes development into phases with clearly defined objectives.
+  #v(12pt)
+  #columns(widths: (1fr, 1.34fr), alignment: horizon, [
+    #set text(size: 17pt)
+    - *Inception* — Define vision and scope
+    - *Elaboration* — Refine requirements and establish architecture
+    - *Construction* — Implement and test functionality
+    - *Transition* — Deliver the product to users
+  ], figure("../resources/rup_diagram.jpg", 245pt, alt: "RUP phases, disciplines and iterations"))
 
-    - Inception — Understand the vision and scope
-    - Elaboration — Refine requirements and establish architecture
-    - Construction — Implement and test functionality
-    - Transition — Deliver the product to users
-  ], figure("../resources/rup_diagram.jpg", 255pt))
-
-  #v(10pt)
-  Iterative development allows us to identify problems early and adapt based on feedback.
+  #v(19pt)
+  #display([Identify problems early and adapt based on feedback.], size: 19pt, fill: accent)
 ]
 
-#slide[Sprint-based project management][
-  #v(30pt)
-  #columns(widths: (1fr, 1.5fr), alignment: horizon, [
+#slide(gap: 34pt)[Sprint-based project management][
+  #columns(widths: (1fr, 1.35fr), alignment: horizon, [
+    #set list(spacing: 1em)
     - Prioritized tasks
     - Clear responsibilities
     - Incremental implementation
     - Regular feedback and adaptation
 
-    #v(15pt)
+    #v(23pt)
     #link(youtrack-report)[
       #image("../resources/YouTrack_Icon.svg", height: 36pt, alt: "YouTrack")
     ]
-  ], figure("../resources/scrum_illustration.png", 250pt))
+  ], figure("../resources/scrum_illustration.png", 280pt, alt: "Scrum sprint cycle"))
 ]
 
-#slide[Our development workflow][
+#slide(gap: 68pt)[Our development workflow][
   #workflow((
-    ([YouTrack], "../resources/YouTrack_Icon.svg"),
-    ([IDE], none),
-    ([Git branch and commits], "../resources/Git-logo.svg"),
-    ([GitHub pull request], "../resources/GitHub_icon.svg"),
-    ([Review and merge], none),
+    ("YouTrack", "../resources/YouTrack_Icon.svg", [KH-124 — Comment API], [Task definition]),
+    ("IDE & Git", "../resources/Git-logo.svg", [Branch and commits], [Test-first implementation]),
+    ("GitHub", "../resources/GitHub_icon.svg", [Pull request \#22], [Merge]),
   ))
-  #v(24pt)
-  #columns(widths: (1fr, 1fr), alignment: horizon, [
-    Example: KH-124 — Comment API
-
-    - Task with a unique identifier
-    - Failing Cucumber tests committed first
-    - Implementation committed afterwards
-    - Pull request merged
-  ], placeholder(185pt)[Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request])
 ]
 
-#slide(margin: (x: 24pt, y: 18pt))[Tracking cumulative effort][
-  #figure("../resources/YouTrack_Cumulative_Effort.png", 430pt)
+#slide(title-size: 32pt, gap: 9pt, x: 24pt, bottom: 10pt)[Tracking cumulative effort][
+  #figure("../resources/YouTrack_Cumulative_Effort.png", 428pt, alt: "YouTrack cumulative effort chart")
 ]
 
-#slide[Tech stack][
-  #data-table(
-    (1fr, 1.6fr),
-    ([Technology], [Purpose]),
-    [React], [Interactive user interface],
-    [Java / Spring Boot], [Object-oriented backend and application logic],
-    [Spring Data JPA], [Object-relational persistence],
-    [PostgreSQL], [Relational data storage],
-    [Spring Security], [Authentication and access control],
-    [Docker], [Reproducible database environment],
+#slide(gap: 33pt)[Tech stack][
+  #grouped-rows((
+    ([Frontend], [React, Vite]),
+    ([Backend], [Java, Spring Boot, Spring Security]),
+    ([Persistence], [Spring Data JPA, PostgreSQL]),
+    ([Infrastructure], [Docker]),
+    ([Testing], [JUnit, Cucumber, MockMvc, Testcontainers]),
+  ))
+]
+
+#slide(gap: 48pt)[MVC][
+  #grid(
+    columns: (1fr, 1fr, 1.15fr),
+    column-gutter: 23pt,
+    panel-card([View], height: 200pt)[
+      User interface
+
+      React application in the browser
+    ],
+    panel-card([Controller], height: 200pt, featured: true)[
+      Request handling
+
+      Spring MVC REST controllers
+    ],
+    panel-card([Model], height: 200pt)[
+      Business logic and data
+
+      Java services, domain entities, repositories and storage
+    ],
   )
+
+  #v(20pt)
+  #set text(size: 17pt)
+  #align(center)[
+    *Communication* · HTTP / REST API #h(17pt)
+    *Persistence* · PostgreSQL and photo storage
+
+    Spring Boot encompasses the Model and Controller.
+  ]
 ]
 
-#slide[MVC][
-  - View: React application in the browser
-  - Controller: Spring MVC REST controllers
-  - Model: Java services, domain entities, repositories and storage
-  - Communication: HTTP / REST API
-  - Persistence: PostgreSQL and photo storage
-  - Spring Boot boundary encompassing Model and Controller\]
-
-  #v(14pt)
-  #data-table(
-    (1fr, 1fr, 1.25fr),
-    ([View], [Controller], [Model]),
-    [User interface], [Request handling], [Business logic and data],
-  )
+#slide(title-size: 32pt, gap: 9pt, x: 24pt, bottom: 10pt)[Architecture][
+  #figure("../resources/class-diagram.png", 428pt, alt: "Knit Happens class diagram")
 ]
 
-#slide(margin: (x: 24pt, y: 18pt))[Architecture][
-  #figure("../resources/class-diagram.png", 430pt)
+#slide(gap: 50pt)[Why choose us?][
+  #highlights((
+    ([Domain expertise], [We understand knitting and have close ties to the community.]),
+    ([Project management], [Modern project management tools and techniques.]),
+    ([Sound architecture], [A modern tech stack supports future maintainability.]),
+    ([Documentation], [Extensive GitHub documentation and weekly development blog posts.]),
+    ([Automated functional testing], none),
+    ([Working prototype], none),
+  ))
 ]
 
-#slide[Why choose us?][
-  #set list(spacing: 0.65em)
-  - Deep domain expertise. We understand knitting and have tight bounds to the community.
-  - State of the art project management tooling and techniques.
-  - Sound architecture with a modern tech stack. Ensuring future maintainability.
-  - Extensive Documentation in GitHub and weekly development blog posts.
-  - Automated functional testing. (next)
-  - A working prototype. (last)
-]
+#transition([Automated functional testing], [Cucumber screencast])
 
-#slide[Automated functional testing][
-  #placeholder(370pt)[Cucumber screencast]
-]
+#transition([Live demo], [Demo])
 
-#slide[Live demo][
-  #block(width: 100%, height: 370pt, align(center + horizon, text(size: 54pt, weight: "bold")[DEMO]))
-]
+#photo-spread("../resources/Knitting3.png", photo-left: true)[
+  #set par(leading: 0.22em)
+  #display([Thank], size: 68pt) \
+  #display([you], size: 68pt)
 
-#slide[Thank you][
-  #v(46pt)
-  #set list(spacing: 0.85em)
-  - Blog: #link("https://knithappenscom.wordpress.com/")
-  - GitHub: #link("https://github.com/hcirne/knit-happens")
-  - YouTrack: #link(youtrack-report)
+  #v(23pt)
+  #display([Questions?], size: 23pt, fill: accent)
+
+  #v(12pt)
+  #set text(size: 16pt)
+  #set par(leading: 0.67em)
+  #show link: underline
+  *Blog* #h(8pt) #link("https://knithappenscom.wordpress.com/")[knithappenscom.wordpress.com] \
+  *GitHub* #h(8pt) #link("https://github.com/hcirne/knit-happens")[github.com/hcirne/knit-happens] \
+  *YouTrack* #h(8pt) #link(youtrack-report)[knithappens.youtrack.cloud/reports]
 ]
