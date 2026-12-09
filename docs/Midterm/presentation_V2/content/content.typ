@@ -1,4 +1,6 @@
-#import "../layouts/slides.typ": cover, slide, columns, placeholder, data-table
+#import "../layouts/slides.typ": cover, slide, columns, figure, placeholder, data-table, workflow
+
+#let youtrack-report = "https://knithappens.youtrack.cloud/reports/"
 
 #cover[KNIT HAPPENS][
   KNIT HAPPENS
@@ -8,10 +10,21 @@
   Henrique · Mariana · Fabian
 ]
 
-#slide[Agenda][]
+#slide[Agenda][
+  #v(26pt)
+  #set text(size: 27pt)
+  #set list(spacing: 0.65em)
+  - Business need
+  - Project management
+  - Project evolution
+  - Technical ability and quality
+  - Live demonstration
+  - Thanks and links
+]
 
 #slide[Client vision][
-  #columns(widths: (1.35fr, 1fr), [
+  #columns(widths: (1.12fr, 1fr), alignment: horizon, [
+    #set text(size: 21pt)
     Knitters currently use different platforms and miss interconnection.
 
     KNIT HAPPENS brings these fragemented activities together in a single platform to create a wholesome knitting experience.
@@ -20,11 +33,16 @@
     - Discover inspiration and other knitting projects
     - Share creations and exchange feedback
     - Find patterns and materials in one place
-  ], placeholder(330pt)[Nice knitting picture])
+  ], grid(
+    columns: (1fr, 1fr),
+    column-gutter: 10pt,
+    image("../resources/Knitting1.png", width: 100%, height: 254pt, fit: "cover"),
+    image("../resources/Knitting2.png", width: 100%, height: 254pt, fit: "cover"),
+  ))
 ]
 
-#slide[Focused foundation: the scope of use cases][
-  #placeholder(390pt)[Use case diagram]
+#slide(side-title: true, margin: (x: 44pt, y: 20pt))[Focused foundation: the scope of use cases][
+  #figure("../resources/UseCaseDiagram.png", 494pt)
 ]
 
 #slide[Requirements][
@@ -34,6 +52,7 @@
   - Publishing requires a title, description, category and photo.
   - Only authenticated users can share and comment.
 
+  #v(12pt)
   *Non-Functional*
 
   #data-table(
@@ -46,7 +65,8 @@
 ]
 
 #slide[Structured development with room for change][
-  #columns(widths: (1.65fr, 1fr), [
+  #columns(widths: (1fr, 1fr), alignment: horizon, [
+    #set text(size: 19pt)
     *Rational Unified Process (RUP)*
 
     An iterative software development framework that organizes development into phases with clearly defined objectives.
@@ -55,43 +75,52 @@
     - Elaboration — Refine requirements and establish architecture
     - Construction — Implement and test functionality
     - Transition — Deliver the product to users
-  ], placeholder(280pt)[Diagram of RUP phases and iterations])
+  ], figure("../resources/rup_diagram.jpg", 255pt))
 
+  #v(10pt)
   Iterative development allows us to identify problems early and adapt based on feedback.
 ]
 
 #slide[Sprint-based project management][
-  #columns(widths: (1fr, 1.65fr), [
+  #v(30pt)
+  #columns(widths: (1fr, 1.5fr), alignment: horizon, [
     - Prioritized tasks
     - Clear responsibilities
     - Incremental implementation
     - Regular feedback and adaptation
-  ], [
-    #placeholder(278pt)[Scrum picture like Common Playground p. 7]
-    #v(16pt)
-    #block(width: 165pt, placeholder(70pt)[YouTrack logo])
-  ])
+
+    #v(15pt)
+    #link(youtrack-report)[
+      #image("../resources/YouTrack_Icon.svg", height: 36pt, alt: "YouTrack")
+    ]
+  ], figure("../resources/scrum_illustration.png", 250pt))
 ]
 
 #slide[Our development workflow][
-  #placeholder(105pt)[Workflow diagram: YouTrack → IDE → Git branch and commits → GitHub pull request → Review and merge]
-  #v(16pt)
-  #columns(widths: (1fr, 1.35fr), [
+  #workflow((
+    ([YouTrack], "../resources/YouTrack_Icon.svg"),
+    ([IDE], none),
+    ([Git branch and commits], "../resources/Git-logo.svg"),
+    ([GitHub pull request], "../resources/GitHub_icon.svg"),
+    ([Review and merge], none),
+  ))
+  #v(24pt)
+  #columns(widths: (1fr, 1fr), alignment: horizon, [
     Example: KH-124 — Comment API
 
     - Task with a unique identifier
     - Failing Cucumber tests committed first
     - Implementation committed afterwards
     - Pull request merged
-  ], placeholder(255pt)[Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request])
+  ], placeholder(185pt)[Screenshots showing the corresponding YouTrack task, IDE integration and GitHub pull request])
 ]
 
-#slide[Tracking cumulative effort][
-  #placeholder(390pt)[YouTrack cumulative effort chart, showing the different RUP disciplines over the semester]
+#slide(margin: (x: 24pt, y: 18pt))[Tracking cumulative effort][
+  #figure("../resources/YouTrack_Cumulative_Effort.png", 430pt)
 ]
 
 #slide[Tech stack][
-  #columns(widths: (1.8fr, 1fr), data-table(
+  #data-table(
     (1fr, 1.6fr),
     ([Technology], [Purpose]),
     [React], [Interactive user interface],
@@ -100,7 +129,7 @@
     [PostgreSQL], [Relational data storage],
     [Spring Security], [Authentication and access control],
     [Docker], [Reproducible database environment],
-  ), placeholder(355pt)[Technology logos grouped according to their position in the system architecture])
+  )
 ]
 
 #slide[MVC][
@@ -111,6 +140,7 @@
   - Persistence: PostgreSQL and photo storage
   - Spring Boot boundary encompassing Model and Controller\]
 
+  #v(14pt)
   #data-table(
     (1fr, 1fr, 1.25fr),
     ([View], [Controller], [Model]),
@@ -118,11 +148,12 @@
   )
 ]
 
-#slide[Architecture][
-  #placeholder(390pt)[big class diagram]
+#slide(margin: (x: 24pt, y: 18pt))[Architecture][
+  #figure("../resources/class-diagram.png", 430pt)
 ]
 
 #slide[Why choose us?][
+  #set list(spacing: 0.65em)
   - Deep domain expertise. We understand knitting and have tight bounds to the community.
   - State of the art project management tooling and techniques.
   - Sound architecture with a modern tech stack. Ensuring future maintainability.
@@ -132,11 +163,17 @@
 ]
 
 #slide[Automated functional testing][
-  #placeholder(390pt)[Feature file screenshot]
+  #placeholder(370pt)[Cucumber screencast]
 ]
 
 #slide[Live demo][
-  #placeholder(390pt)[Application screenshot]
+  #block(width: 100%, height: 370pt, align(center + horizon, text(size: 54pt, weight: "bold")[DEMO]))
 ]
 
-#slide[Thank you][]
+#slide[Thank you][
+  #v(46pt)
+  #set list(spacing: 0.85em)
+  - Blog: #link("https://knithappenscom.wordpress.com/")
+  - GitHub: #link("https://github.com/hcirne/knit-happens")
+  - YouTrack: #link(youtrack-report)
+]
