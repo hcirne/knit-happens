@@ -12,7 +12,7 @@ Knit Happens is a web app for knitters. Users share their projects with photos, 
 | UC-02 Log in | implemented |
 | UC-03 Explore projects | implemented |
 | UC-04 Share project | implemented |
-| UC-05 Comment on project | planned |
+| UC-05 Comment on project | implemted |
 
 The detailed status is in [AGENTS.md](AGENTS.md).
 
