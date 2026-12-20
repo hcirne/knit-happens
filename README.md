@@ -77,6 +77,7 @@ The Cucumber scenarios are the `.feature` files in `tests/features/`, one per us
 | `backend/src/test/` | Unit, database and Cucumber step classes |
 | `frontend/src/` | React pages, components and styles (the View) |
 | `tests/features/` | Cucumber feature files, one per use case |
+| `docs/testing/TestDocument.md` | RUP test document: strategy, test cases, traceability, results |
 | `docs/W4_UseCases/` | SRS and use case documents with diagrams and wireframes |
 | `docs/architecture/` | Architecture document, class diagram, EER diagram, deployment diagram |
 | `docs/mockups/` | Team mockups |
