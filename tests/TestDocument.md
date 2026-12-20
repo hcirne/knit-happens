@@ -1,6 +1,6 @@
 # KNIT HAPPENS – Test Document (RUP Test Discipline)
 
-Team KNIT HAPPENS: Mariana Naumenko, Henrique Cirne, Fabian · Phase: Construction · Version 1.0 · 9 December 2026
+Team KNIT HAPPENS: Mariana, Henrique, Fabian · Phase: Construction · Version 1.0 · 9 December 2026
 
 ## 1. Purpose and scope
 
