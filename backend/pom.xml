@@ -134,10 +134,10 @@
 			<testResource>
 				<directory>src/test/resources</directory>
 			</testResource>
-			<!-- The real .feature files live in docs/features (one copy only).
+			<!-- The real .feature files live in tests/features (one copy only).
 			     They are put on the test classpath under "features/". -->
 			<testResource>
-				<directory>${project.basedir}/../docs/features</directory>
+				<directory>${project.basedir}/../tests/features</directory>
 				<targetPath>features</targetPath>
 			</testResource>
 		</testResources>

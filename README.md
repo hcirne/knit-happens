@@ -66,7 +66,7 @@ npm run lint
 npm run build
 ```
 
-The Cucumber scenarios are the `.feature` files in `docs/features/`, one per use case. Scenarios tagged `@wip` are skipped until their steps are written.
+The Cucumber scenarios are the `.feature` files in `tests/features/`, one per use case. Scenarios tagged `@wip` are skipped until their steps are written.
 
 ## Where things are
 
@@ -76,7 +76,7 @@ The Cucumber scenarios are the `.feature` files in `docs/features/`, one per use
 | `backend/src/main/resources/db/migration/` | Flyway migrations (never edit an applied one) |
 | `backend/src/test/` | Unit, database and Cucumber step classes |
 | `frontend/src/` | React pages, components and styles (the View) |
-| `docs/features/` | Cucumber feature files, one per use case |
+| `tests/features/` | Cucumber feature files, one per use case |
 | `docs/W4_UseCases/` | SRS and use case documents with diagrams and wireframes |
 | `docs/architecture/` | Architecture document, class diagram, EER diagram, deployment diagram |
 | `docs/mockups/` | Team mockups |

@@ -139,7 +139,7 @@ Object-oriented design is a grading criterion, so this section names the concept
 
 ## 8. Testing and TDD
 
-- **Acceptance tests:** each use case document has a `.feature` file in `docs/features/` with one scenario per main or alternative flow. Cucumber runs them against the real controllers (MockMvc) and a real PostgreSQL (Testcontainers). The tests check the answer and the database.
+- **Acceptance tests:** each use case document has a `.feature` file in `tests/features/` with one scenario per main or alternative flow. Cucumber runs them against the real controllers (MockMvc) and a real PostgreSQL (Testcontainers). The tests check the answer and the database.
 - **Unit and database tests:** JUnit tests for the entities (`ProjectTest`, `CommentTest`, `UserTest`), the photo format check (`ImageTypeTest`) and the schema rules (`DomainPersistenceTest`).
 - **TDD:** for each use case the failing test is written and committed first (red), and then the code that makes it pass (green). The commit history and the saved test runs are our evidence.
 - **Run all tests:** `cd backend && ./mvnw verify` (Docker must be running).

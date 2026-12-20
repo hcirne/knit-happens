@@ -9,7 +9,7 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 - **Database:** PostgreSQL 17, run in Docker (`docker-compose.yml`), the same setup locally and in production
 - **Persistence:** Spring Data JPA (Hibernate) with Flyway. Every schema change is a new `backend/src/main/resources/db/migration/V<n>__<name>.sql`. Never edit a migration that has been applied. `spring.jpa.hibernate.ddl-auto=validate`, so Hibernate never changes tables.
 - **Auth:** Spring Security with a session cookie, BCrypt password hashing and CSRF protection. Email and password only.
-- **Tests:** Cucumber-JVM (feature files in `docs/features/`) with Spring Boot Test, MockMvc and Testcontainers (PostgreSQL)
+- **Tests:** Cucumber-JVM (feature files in `tests/features/`) with Spring Boot Test, MockMvc and Testcontainers (PostgreSQL)
 - **Deployment (next semester):** Docker on a Linux server, with CI/CD in GitHub Actions
 - **Plan:** the rebuild plan is `docs/rebuild/REBUILD_PLAN.md`. `docs/rebuild/SETUP_ADJUSTMENTS.md` lists where the setup differs from it, and it wins over the plan.
 
@@ -19,7 +19,7 @@ Knit Happens is a web app for knitters. Users share their projects with the mate
 | Area | Status | Notes |
 |---|---|---|
 | Project skeleton (Spring Boot, Flyway V1 with 4 tables, health endpoint, Vite React app, `/api` proxy) | Done | Verified in the setup: `./mvnw verify`, `npm run lint`, `npm run build` pass. |
-| Cucumber setup (runner, Testcontainers, smoke scenario) | Done | `docs/features/` is on the test classpath. |
+| Cucumber setup (runner, Testcontainers, smoke scenario) | Done | `tests/features/` is on the test classpath. |
 | Domain layer: `model/`, `repository/`, `service/Limits`, `exception/` | Done | Entities carry their own rules (`Project.addPhoto`, `Comment` length check). 11 unit tests and 5 database tests pass in `./mvnw verify` (2026-11-30). |
 | Auth API: register, login, logout, me; `SecurityConfig` with CSRF for the SPA; `GlobalExceptionHandler` | Done | The app starts and `./mvnw verify` passes. Register, login and logout were tried by hand in the browser against the real backend. Register (including the duplicate-email and weak-password errors) and login (including the wrong-password and empty-field errors) are covered by the UC-01 and UC-02 scenarios. Logout is not yet covered by an automated test. |
 | React: `AuthProvider`, `AuthNav`, `FormField`, Register page, Login page | Done | Wired into `main.jsx`, `App.jsx` and `Layout.jsx`. `npm run lint` and `npm run build` pass. Register and login work in the browser against the real backend. |
@@ -103,7 +103,7 @@ The React pages need the running backend. A mock API for working without it (`fr
 
 The use case documents in `docs/W4_UseCases/` are the source of truth for numbering, names and behaviour. If anything else disagrees with them (mockups, this file, the SRS, the rebuild plan), follow the use case document.
 
-Each `.feature` file in `docs/features/` is the executable version of one use case document. It has one scenario per main or alternative flow, and it uses the exact user-facing messages from the spec. The two must never disagree. If they do, fix both in the same PR, and the use case document breaks the tie.
+Each `.feature` file in `tests/features/` is the executable version of one use case document. It has one scenario per main or alternative flow, and it uses the exact user-facing messages from the spec. The two must never disagree. If they do, fix both in the same PR, and the use case document breaks the tie.
 
 Work on one use case at a time. Don't change code that belongs to another use case.
 
